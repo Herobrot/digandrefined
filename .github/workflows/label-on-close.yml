@@ -30,32 +30,41 @@ jobs:
               if (!newLabels.includes(name)) newLabels.push(name);
             };
 
+            const has = (name) => currentLabels.includes(name);
+
             if (action === 'closed') {
-              if (issue.state_reason !== 'completed') {
-                console.log(`Cerrado con state_reason="${issue.state_reason}", no se tocan labels.`);
-                return;
+              if (issue.state_reason !== 'completed') return;
+              if (has('wontfix')) return;
+            
+              const isBug = has('bug');
+              const isEnhancement = has('enhancement');
+
+              remove('working on');
+              remove('fixed in dev');
+
+              if (isBug || !isEnhancement) {
+                remove('bug');
+                add('fixed');
               }
-
-              remove('bug');
-              remove('working on');
-              remove('fixed on dev');
-              add('fixed');
-
+            
+              if (isEnhancement) add('implemented');
             } else if (action === 'reopened') {
+              const wasFixed = has('fixed');
+              const isEnhancement = has('enhancement');
+
               remove('fixed');
-              remove('fixed on dev');
+              remove('implemented');
+              remove('fixed in dev');
               remove('working on');
-              add('bug');
+
+              if (wasFixed || !isEnhancement) add('bug');
             }
 
             const sameSet =
               newLabels.length === currentLabels.length &&
               newLabels.every(l => currentLabels.includes(l));
 
-            if (sameSet) {
-              console.log('No hay cambios en las labels.');
-              return;
-            }
+            if (sameSet) return;
 
             await github.rest.issues.setLabels({
               owner: repo.owner,

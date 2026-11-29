@@ -202,7 +202,7 @@ if (providers.gradleProperty('build.release').isPresent()) {
             projectId = curseforge_id
             projectSlug = project_slug
             minecraftVersions.add(minecraft_version)
-            javaVersions.add(JavaVersion.VERSION_21)
+            javaVersions.add(JavaVersion.VERSION_25)
             client = true
             server = true
             requires("cloth-config")
