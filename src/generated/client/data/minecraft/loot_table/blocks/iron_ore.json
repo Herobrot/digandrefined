@@ -1,0 +1,102 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "name": "minecraft:iron_ore"
+            },
+            {
+              "type": "minecraft:item",
+              "modifier": [
+                {
+                  "type": "digandrefined:graded_drop",
+                  "impure_count": {
+                    "type": "minecraft:uniform",
+                    "max": 3,
+                    "min": 1
+                  },
+                  "impure_item": "digandrefined:impure_raw_iron",
+                  "pure_item": "digandrefined:pure_raw_iron",
+                  "weights": {
+                    "copper": {
+                      "normal": {
+                        "impure": 60,
+                        "normal": 32,
+                        "pure": 8
+                      }
+                    },
+                    "diamond": {
+                      "impure": {
+                        "impure": 60,
+                        "normal": 32,
+                        "pure": 8
+                      },
+                      "normal": {
+                        "impure": 50,
+                        "normal": 38,
+                        "pure": 12
+                      },
+                      "pure": {
+                        "impure": 40,
+                        "normal": 44,
+                        "pure": 16
+                      }
+                    },
+                    "iron": {
+                      "impure": {
+                        "impure": 65,
+                        "normal": 29,
+                        "pure": 6
+                      },
+                      "normal": {
+                        "impure": 55,
+                        "normal": 35,
+                        "pure": 10
+                      },
+                      "pure": {
+                        "impure": 45,
+                        "normal": 41,
+                        "pure": 14
+                      }
+                    },
+                    "netherite": {
+                      "normal": {
+                        "impure": 45,
+                        "normal": 41,
+                        "pure": 14
+                      }
+                    },
+                    "stone": {
+                      "normal": {
+                        "impure": 60,
+                        "normal": 32,
+                        "pure": 8
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:apply_bonus",
+                  "enchantment": "minecraft:fortune",
+                  "formula": "minecraft:ore_drops"
+                },
+                {
+                  "type": "minecraft:explosion_decay"
+                }
+              ],
+              "name": "minecraft:raw_iron"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "minecraft:blocks/iron_ore"
+}

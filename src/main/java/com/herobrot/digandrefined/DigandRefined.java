@@ -3,6 +3,7 @@ package com.herobrot.digandrefined;
 import com.herobrot.digandrefined.datagen.DataGenerators;
 import com.herobrot.digandrefined.registry.ModCreativeTabs;
 import com.herobrot.digandrefined.registry.ModItems;
+import com.herobrot.digandrefined.registry.ModLootFunctions;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -19,6 +20,7 @@ public class DigandRefined {
     public DigandRefined(IEventBus modEventBus, ModContainer modContainer) {
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
+        ModLootFunctions.FUNCTIONS.register(modEventBus);
         modEventBus.addListener(DataGenerators::gatherClientData);
         modEventBus.addListener(DataGenerators::gatherServerData);
         modEventBus.addListener(DataGenerators::gatherRegistries);

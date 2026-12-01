@@ -3,10 +3,7 @@ package com.herobrot.digandrefined.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import com.herobrot.digandrefined.DigandRefined;
-import com.herobrot.digandrefined.item.ArmorSet;
-import com.herobrot.digandrefined.item.Grade;
-import com.herobrot.digandrefined.item.GradedMetal;
-import com.herobrot.digandrefined.item.ToolSet;
+import com.herobrot.digandrefined.item.*;
 import com.herobrot.digandrefined.registry.ModItems;
 import com.herobrot.digandrefined.registry.ModTags;
 
@@ -52,10 +49,15 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.TRIM_MATERIALS).add(ModItems.PURE_DIAMOND.key());
         tag(ModTags.PURE_DIAMOND).add(ModItems.PURE_DIAMOND.key());
 
+        for (PickMaterial material : PickMaterial.values())
+            tag(material.tag()).add(material.vanillaPickaxeKey());
+
         for (GradedMetal metal : GradedMetal.values()) {
             for (Grade grade : Grade.values()) {
                 ToolSet tools = ModItems.tools(metal, grade);
                 tag(ItemTags.PICKAXES).add(tools.pickaxe().key());
+                tag(PickMaterial.valueOf(metal.name()).tag()).add(tools.pickaxe().key());
+                tag(grade == Grade.IMPURE ? ModTags.PICKAXE_IMPURE : ModTags.PICKAXE_PURE).add(tools.pickaxe().key());
                 tag(ItemTags.AXES).add(tools.axe().key());
                 tag(ItemTags.SHOVELS).add(tools.shovel().key());
                 tag(ItemTags.HOES).add(tools.hoe().key());

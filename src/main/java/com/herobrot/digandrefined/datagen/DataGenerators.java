@@ -1,7 +1,10 @@
 package com.herobrot.digandrefined.datagen;
 
 import com.herobrot.digandrefined.registry.ModContextIntProviders;
+import com.herobrot.digandrefined.loot.ModBlockLootSubProvider;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
@@ -19,5 +22,7 @@ public class DataGenerators {
     public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
         event.add(Registries.CONTEXT_INT_PROVIDER, ModContextIntProviders::bootstrap)
                 .recipe(ModRecipeProvider::new);
+        event.gatherFor("minecraft").lootTable(
+                new LootTableProvider.SubProviderEntry(ModBlockLootSubProvider::new, LootContextParamSets.BLOCK));
     }
 }
