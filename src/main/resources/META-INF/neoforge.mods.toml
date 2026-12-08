@@ -28,9 +28,9 @@ config="${mod_id}.mixins.json"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies."${mod_id}"]]
-    modId="cloth_config"
-    type="required"
-    versionRange="[26.0,)"
-    ordering="AFTER"
-    side="BOTH"
+#[[dependencies."${mod_id}"]]
+#    modId="cloth_config"
+#    type="required"
+#    versionRange="[26.0,)"
+#    ordering="AFTER"
+#    side="BOTH"

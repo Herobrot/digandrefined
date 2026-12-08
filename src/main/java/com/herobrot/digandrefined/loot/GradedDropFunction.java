@@ -27,7 +27,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import org.jetbrains.annotations.NotNull;
 
 @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-public class GradedDropFunction extends LootItemConditionalFunction {
+public class GradedDropFunction extends LootItemConditionalFunction.ContextUser {
     private static final Codec<Map<String, Map<String, GradeWeights>>> WEIGHTS_CODEC =
             Codec.unboundedMap(Codec.STRING, Codec.unboundedMap(Codec.STRING, GradeWeights.CODEC));
 
@@ -60,8 +60,12 @@ public class GradedDropFunction extends LootItemConditionalFunction {
     public @NotNull MapCodec<GradedDropFunction> codec() { return MAP_CODEC; }
 
     @Override
-    public @NotNull Set<ContextKey<?>> getReferencedContextParams() {
-        return Set.of(LootContextParams.TOOL);
+    public @NotNull Set<ContextKey<?>> getRequiredParams() { return Set.of(LootContextParams.TOOL); }
+
+    @Override
+    protected void validateCustom(@NotNull ValidationContext context) {
+        super.validateCustom(context);
+        Validatable.validateHolder(context, "impure_count", this.impureCount);
     }
 
     @Override
@@ -108,12 +112,6 @@ public class GradedDropFunction extends LootItemConditionalFunction {
     private GradeWeights lookup(String material, String grade) {
         Map<String, GradeWeights> byGrade = weights.get(material);
         return byGrade == null ? null : byGrade.get(grade);
-    }
-
-    @Override
-    public void validate(@NotNull ValidationContext context) {
-        super.validate(context);
-        Validatable.validateHolder(context, "impure_count", this.impureCount);
     }
 
     public static LootItemConditionalFunction.Builder<?> builder(Holder<Item> impureItem, Holder<Item> pureItem, Optional<Holder<ContextIntProvider>> impureCount, Map<String, Map<String, GradeWeights>> weights) {
