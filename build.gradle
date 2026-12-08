@@ -122,7 +122,8 @@ configurations {
 }
 
 dependencies {
-        implementation("me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}")
+
+    //implementation("me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}")
 }
 
 tasks.named('processResources', ProcessResources) {
