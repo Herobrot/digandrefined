@@ -59,13 +59,25 @@ jobs:
 
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
-      - name: Verify commit message is a release commit
+      - name: Verify project_slug in gradle.properties
         run: |
-          MSG=$(git log -1 --pretty=%s)
-          echo "Mensaje del commit: $MSG"
-          if [[ ! "$MSG" =~ ^release[[:space:]] ]]; then
-            echo "::warning::El commit etiquetado no comienza con 'release '. Verifica que el tag esté en el commit correcto."
+          if [[ ! -f gradle.properties ]]; then
+            echo "::error::No se encontró gradle.properties en la raíz del repositorio."
+            exit 1
           fi
+
+          if ! grep -q '^project_slug=' gradle.properties; then
+            echo "::error::Falta la propiedad 'project_slug' en gradle.properties."
+            exit 1
+          fi
+
+          SLUG=$(grep '^project_slug=' gradle.properties | head -n 1 | cut -d'=' -f2- | xargs)
+          if [[ -z "$SLUG" ]]; then
+            echo "::error::La propiedad 'project_slug' en gradle.properties está vacía."
+            exit 1
+          fi
+
+          echo "project_slug validado: $SLUG"
 
       - name: Check if GitHub release already exists for this tag
         env:
@@ -77,6 +89,48 @@ jobs:
             exit 1
           fi
           echo "No existe release previo para este tag, se puede continuar."
+
+      - name: Verify CHANGELOG entry for tag
+        run: |
+          TAG="${{ steps.extract.outputs.tag }}"
+          if [[ ! -f CHANGELOG.md ]]; then
+            echo "::error::No se encontró CHANGELOG.md en la raíz del repositorio."
+            exit 1
+          fi
+
+          FIRST_HEADER=$(awk '/^# / {print; exit}' CHANGELOG.md)
+          EXPECTED_HEADER="# ${TAG}"
+
+          if [[ "$FIRST_HEADER" != "$EXPECTED_HEADER" ]]; then
+            echo "::error::La primera sección de CHANGELOG.md es '$FIRST_HEADER', se esperaba '$EXPECTED_HEADER'."
+            exit 1
+          fi
+
+          STATUS=$(awk -v tag="$TAG" '
+            BEGIN { found=0; has_content=0; found_sep=0; hit_header=0 }
+            $0 == "# " tag { found=1; next }
+            !found { next }
+            /^---$/ { found_sep=1; exit }
+            /^# / { hit_header=1; exit }
+            /[^[:space:]]/ { has_content=1 }
+            END {
+              printf "%d %d %d %d\n", found, has_content, found_sep, hit_header
+            }
+          ' CHANGELOG.md)
+
+          read -r FOUND HAS_CONTENT FOUND_SEP HIT_HEADER <<< "$STATUS"
+
+          if [[ "$FOUND" -ne 1 || "$HAS_CONTENT" -ne 1 ]]; then
+            echo "::error::La sección '$EXPECTED_HEADER' en CHANGELOG.md no contiene cambios."
+            exit 1
+          fi
+
+          if [[ "$HIT_HEADER" -eq 1 || "$FOUND_SEP" -ne 1 ]]; then
+            echo "::error::La sección '$EXPECTED_HEADER' en CHANGELOG.md debe cerrar con el separador '---' antes de iniciar otra sección."
+            exit 1
+          fi
+
+          echo "CHANGELOG.md validado para el tag $TAG."
 
   publish:
     needs: validate
@@ -124,15 +178,15 @@ jobs:
         with:
           webhook-url: ${{ secrets.DISCORD_WEBHOOK }}
           embed-title: "¡${{ needs.validate.outputs.mod_name }} ${{ needs.validate.outputs.tag }} ha sido publicado!"
-          embed-thumbnail-url: "<pendiente>"
+          embed-thumbnail-url: "https://cdn.modrinth.com/data/Aht35CBK/b10373e8c880357cc887041e4e1f23c8e1b69aeb_96.webp"
           embed-description: |
             **Changelog**
             ```md
             ${{ steps.changelog.outputs.content }}
             ```
             **¿Donde lo descargo?**
-            <:modrinth:1571050157196447774> [Modrinth](https://modrinth.com/mod/${{ needs.validate.outputs.project_slug }})
+            <:modrinth:1571050157196447774> [Modrinth](https://modrinth.com/mod/${{ needs.validate.outputs.project_slug }}/version/${{ needs.validate.outputs.tag }})
             <:curseforge:1571050291451797564> [CurseForge](https://www.curseforge.com/minecraft/mc-mods/${{ needs.validate.outputs.project_slug }})
             <:github:1571050553490940044> [GitHub](https://github.com/${{ github.repository }}/releases/tag/${{ needs.validate.outputs.tag }})
-          embed-color: 0x25f045
+          embed-color: 0xde2d0d
           embed-timestamp: ${{ github.event.head_commit.timestamp }}
