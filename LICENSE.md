@@ -6,7 +6,7 @@ Copyright (c) 2026 Herobrot & NoyerLaNuez
 All Rights Reserved.
 
 This license applies to all files under the following directory:
-- ./src/main/resources/assets/*
+- ./src/main/resources/assets/digandrefined/textures/*
 
 Unless explicitly stated otherwise, no assets within this directory may be
 reused, modified, redistributed, or reuploaded without prior written permission
