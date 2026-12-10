@@ -3,7 +3,6 @@ package com.herobrot.digandrefined.registry;
 import com.herobrot.digandrefined.DigandRefined;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
@@ -33,6 +32,6 @@ public class ModTags {
     public static final TagKey<Item> PICKAXE_PURE = tag("pickaxe_grade/pure");
 
     private static TagKey<Item> tag(String path) {
-        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(DigandRefined.MODID, path));
+        return TagKey.create(Registries.ITEM, DigandRefined.from(path));
     }
 }

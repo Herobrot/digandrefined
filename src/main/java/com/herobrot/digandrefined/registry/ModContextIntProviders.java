@@ -5,7 +5,6 @@ import com.herobrot.digandrefined.DigandRefined;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootPredicates;
@@ -19,7 +18,7 @@ public class ModContextIntProviders {
 
     private static ResourceKey<ContextIntProvider> key(String path) {
         return ResourceKey.create(Registries.CONTEXT_INT_PROVIDER,
-                Identifier.fromNamespaceAndPath(DigandRefined.MODID, path));
+                DigandRefined.from(path));
     }
 
     public static void bootstrap(BootstrapContext<ContextIntProvider> context) {

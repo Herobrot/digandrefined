@@ -4,6 +4,7 @@ import com.herobrot.digandrefined.datagen.DataGenerators;
 import com.herobrot.digandrefined.registry.ModCreativeTabs;
 import com.herobrot.digandrefined.registry.ModItems;
 import com.herobrot.digandrefined.registry.ModLootFunctions;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -24,5 +25,9 @@ public class DigandRefined {
         modEventBus.addListener(DataGenerators::gatherClientData);
         modEventBus.addListener(DataGenerators::gatherServerData);
         modEventBus.addListener(DataGenerators::gatherRegistries);
+    }
+
+    public static Identifier from(String path) {
+        return Identifier.fromNamespaceAndPath(MODID, path);
     }
 }

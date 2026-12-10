@@ -4,7 +4,6 @@ import com.herobrot.digandrefined.DigandRefined;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -29,8 +28,7 @@ public enum PickMaterial {
         this.id = id;
         this.level = level;
         this.graded = graded;
-        this.tag = TagKey.create(Registries.ITEM,
-                Identifier.fromNamespaceAndPath(DigandRefined.MODID, "pickaxe_material/" + id));
+        this.tag = TagKey.create(Registries.ITEM, DigandRefined.from("pickaxe_material/" + id));
         this.vanillaPickaxeKey = BuiltInRegistries.ITEM.getResourceKey(vanillaPickaxe).orElseThrow();
     }
 
