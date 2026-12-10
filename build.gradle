@@ -79,7 +79,8 @@ neoForge {
 
         configureEach {
             logLevel = org.slf4j.event.Level.DEBUG
-            systemProperty 'neoforge.logging.markers', 'REGISTRIES'
+            // systemProperty 'neoforge.logging.markers', 'REGISTRIES'
+            systemProperty('terminal.ansi', 'true')
         }
     }
 
