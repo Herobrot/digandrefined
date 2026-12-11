@@ -38,7 +38,7 @@ public class ModItems {
     // Cobre
     public static final DeferredItem<@NotNull Item> ROUGH_COPPER = simple("rough_copper");
     public static final DeferredItem<@NotNull Item> PURE_RAW_COPPER = simple("pure_raw_copper");
-    public static final DeferredItem<@NotNull Item> IMPURE_COPPER_INGOT = trimMaterial("impure_copper_ingot", TrimMaterials.COPPER);
+    public static final DeferredItem<@NotNull Item> ROUGH_COPPER_INGOT = trimMaterial("rough_copper_ingot", TrimMaterials.COPPER);
     public static final DeferredItem<@NotNull Item> PURE_COPPER_INGOT = trimMaterial("pure_copper_ingot", TrimMaterials.COPPER);
 
     // Oro

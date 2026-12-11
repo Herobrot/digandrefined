@@ -35,7 +35,7 @@ public class ModRecipeProvider extends RecipeProvider {
         cook(ModItems.IMPURE_RAW_IRON, ModItems.IMPURE_IRON_INGOT, 0.7f * IMPURE_XP);
         cook(ModItems.PURE_RAW_IRON, ModItems.PURE_IRON_INGOT, 0.7f * PURE_XP);
 
-        cook(ModItems.ROUGH_COPPER, ModItems.IMPURE_COPPER_INGOT, 0.7f * IMPURE_XP);
+        cook(ModItems.ROUGH_COPPER, ModItems.ROUGH_COPPER_INGOT, 0.7f * IMPURE_XP);
         cook(ModItems.PURE_RAW_COPPER, ModItems.PURE_COPPER_INGOT, 0.7f * PURE_XP);
 
         cook(ModItems.IMPURE_RAW_GOLD, ModItems.IMPURE_GOLD_INGOT, IMPURE_XP);

@@ -29,8 +29,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(ModTags.ROUGH_COPPER).add(ModItems.ROUGH_COPPER.key());
         tag(ModTags.PURE_RAW_COPPER).add(ModItems.PURE_RAW_COPPER.key());
-        tag(ItemTags.TRIM_MATERIALS).add(ModItems.IMPURE_COPPER_INGOT.key());
-        tag(ModTags.IMPURE_COPPER_INGOT).add(ModItems.IMPURE_COPPER_INGOT.key());
+        tag(ItemTags.TRIM_MATERIALS).add(ModItems.ROUGH_COPPER_INGOT.key());
+        tag(ModTags.IMPURE_COPPER_INGOT).add(ModItems.ROUGH_COPPER_INGOT.key());
         tag(ItemTags.TRIM_MATERIALS).add(ModItems.PURE_COPPER_INGOT.key());
         tag(ModTags.PURE_COPPER_INGOT).add(ModItems.PURE_COPPER_INGOT.key());
 

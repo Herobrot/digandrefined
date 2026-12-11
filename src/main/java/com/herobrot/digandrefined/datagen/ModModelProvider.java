@@ -29,7 +29,7 @@ public class ModModelProvider extends ModelProvider {
                 ModItems.IMPURE_RAW_IRON, ModItems.PURE_RAW_IRON,
                 ModItems.IMPURE_IRON_INGOT, ModItems.PURE_IRON_INGOT,
                 ModItems.ROUGH_COPPER, ModItems.PURE_RAW_COPPER,
-                ModItems.IMPURE_COPPER_INGOT, ModItems.PURE_COPPER_INGOT,
+                ModItems.ROUGH_COPPER_INGOT, ModItems.PURE_COPPER_INGOT,
                 ModItems.IMPURE_RAW_GOLD, ModItems.PURE_RAW_GOLD,
                 ModItems.IMPURE_GOLD_INGOT, ModItems.PURE_GOLD_INGOT,
                 ModItems.IMPURE_DIAMOND, ModItems.PURE_DIAMOND);

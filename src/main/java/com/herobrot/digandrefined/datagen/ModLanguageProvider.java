@@ -30,9 +30,9 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.PURE_RAW_IRON, "Hierro en bruto puro");
             addItem(ModItems.IMPURE_IRON_INGOT, "Lingote de hierro impuro");
             addItem(ModItems.PURE_IRON_INGOT, "Lingote de hierro puro");
-            addItem(ModItems.ROUGH_COPPER, "Cobre bruto");
+            addItem(ModItems.ROUGH_COPPER, "Cobre en bruto robusto");
             addItem(ModItems.PURE_RAW_COPPER, "Cobre en bruto puro");
-            addItem(ModItems.IMPURE_COPPER_INGOT, "Lingote de cobre impuro");
+            addItem(ModItems.ROUGH_COPPER_INGOT, "Lingote de cobre robusto");
             addItem(ModItems.PURE_COPPER_INGOT, "Lingote de cobre puro");
             addItem(ModItems.IMPURE_RAW_GOLD, "Oro en bruto impuro");
             addItem(ModItems.PURE_RAW_GOLD, "Oro en bruto puro");
@@ -49,7 +49,7 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.PURE_IRON_INGOT, "Pure Iron Ingot");
             addItem(ModItems.ROUGH_COPPER, "Rough Copper");
             addItem(ModItems.PURE_RAW_COPPER, "Pure Raw Copper");
-            addItem(ModItems.IMPURE_COPPER_INGOT, "Impure Copper Ingot");
+            addItem(ModItems.ROUGH_COPPER_INGOT, "Rough Copper Ingot");
             addItem(ModItems.PURE_COPPER_INGOT, "Pure Copper Ingot");
             addItem(ModItems.IMPURE_RAW_GOLD, "Impure Raw Gold");
             addItem(ModItems.PURE_RAW_GOLD, "Pure Raw Gold");
