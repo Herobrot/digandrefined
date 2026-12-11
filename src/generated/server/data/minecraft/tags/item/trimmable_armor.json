@@ -1,13 +1,9 @@
 {
   "values": [
-    "digandrefined:impure_copper_helmet",
-    "digandrefined:impure_copper_chestplate",
-    "digandrefined:impure_copper_leggings",
-    "digandrefined:impure_copper_boots",
-    "digandrefined:pure_copper_helmet",
-    "digandrefined:pure_copper_chestplate",
-    "digandrefined:pure_copper_leggings",
-    "digandrefined:pure_copper_boots",
+    "digandrefined:rough_copper_helmet",
+    "digandrefined:rough_copper_chestplate",
+    "digandrefined:rough_copper_leggings",
+    "digandrefined:rough_copper_boots",
     "digandrefined:impure_iron_helmet",
     "digandrefined:impure_iron_chestplate",
     "digandrefined:impure_iron_leggings",

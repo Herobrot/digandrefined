@@ -29,6 +29,11 @@
                         "impure": 60,
                         "normal": 32,
                         "pure": 8
+                      },
+                      "rough": {
+                        "impure": 54,
+                        "normal": 40,
+                        "pure": 6
                       }
                     },
                     "diamond": {

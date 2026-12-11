@@ -12,7 +12,7 @@ import net.minecraft.world.item.Items;
 public enum PickMaterial {
     WOODEN("wooden", Items.WOODEN_PICKAXE, 0, false),
     STONE("stone", Items.STONE_PICKAXE, 1, false),
-    COPPER("copper", Items.COPPER_PICKAXE, 1, false),
+    COPPER("copper", Items.COPPER_PICKAXE, 1, true),
     GOLD("gold", Items.GOLDEN_PICKAXE, 0, true),
     IRON("iron", Items.IRON_PICKAXE, 2, true),
     DIAMOND("diamond", Items.DIAMOND_PICKAXE, 3, true),
@@ -37,6 +37,10 @@ public enum PickMaterial {
     public int level() { return level; }
 
     public boolean graded() { return graded; }
+
+    public boolean hasPureTier() { return graded && this != COPPER; }
+
+    public String impureKey() { return this == COPPER ? "rough" : "impure"; }
 
     public TagKey<Item> tag() { return tag; }
 

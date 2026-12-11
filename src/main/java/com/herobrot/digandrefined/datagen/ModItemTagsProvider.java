@@ -53,7 +53,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             tag(material.tag()).add(material.vanillaPickaxeKey());
 
         for (GradedMetal metal : GradedMetal.values()) {
-            for (Grade grade : Grade.values()) {
+            for (Grade grade : metal.grades()) {
                 ToolSet tools = ModItems.tools(metal, grade);
                 tag(ItemTags.PICKAXES).add(tools.pickaxe().key());
                 tag(PickMaterial.valueOf(metal.name()).tag()).add(tools.pickaxe().key());

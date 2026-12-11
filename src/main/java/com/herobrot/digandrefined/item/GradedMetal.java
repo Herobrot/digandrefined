@@ -108,6 +108,8 @@ public enum GradedMetal {
     private final TagKey<Item> pureTag;
     private final SpearStats spear;
 
+    private static final float ROUGH_MULTIPLIER = 1.25f;
+
     GradedMetal(ToolMaterial toolBase, ArmorMaterial armorBase, String gearName, String spanishName,
                 float axeDamage, float axeSpeed, float hoeDamage, float hoeSpeed,
                 TagKey<Item> impureTag, TagKey<Item> pureTag, SpearStats spear) {
@@ -143,4 +145,16 @@ public enum GradedMetal {
     public SpearStats spear() { return spear; }
 
     public TagKey<Item> repairTag(Grade grade) { return grade == Grade.IMPURE ? impureTag : pureTag; }
+
+    private boolean isRough(Grade grade) { return this == COPPER && grade == Grade.IMPURE; }
+
+    public Grade[] grades() { return this == COPPER ? new Grade[]{Grade.IMPURE} : Grade.values(); }
+
+    public float multiplier(Grade grade) { return isRough(grade) ? ROUGH_MULTIPLIER : grade.multiplier(); }
+
+    public int scale(Grade grade, int value) { return Math.max(1, Math.round(value * multiplier(grade))); }
+
+    public String gradeId(Grade grade) { return isRough(grade) ? "rough" : grade.id(); }
+
+    public String spanishStem(Grade grade) { return isRough(grade) ? "robust" : grade.spanishStem(); }
 }

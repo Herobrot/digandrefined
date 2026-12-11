@@ -35,7 +35,7 @@ public class ModModelProvider extends ModelProvider {
                 ModItems.IMPURE_DIAMOND, ModItems.PURE_DIAMOND);
 
         for (GradedMetal metal : GradedMetal.values())
-            for (Grade grade : Grade.values()) {
+            for (Grade grade : metal.grades()) {
                 ToolSet tools = ModItems.tools(metal, grade);
                 itemModels.generateFlatItem(tools.pickaxe().get(), ModelTemplates.FLAT_HANDHELD_ITEM);
                 itemModels.generateFlatItem(tools.axe().get(), ModelTemplates.FLAT_HANDHELD_ITEM);

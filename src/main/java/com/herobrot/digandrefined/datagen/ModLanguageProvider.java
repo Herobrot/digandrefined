@@ -60,7 +60,7 @@ public class ModLanguageProvider extends LanguageProvider {
         }
 
         for (GradedMetal metal : GradedMetal.values())
-            for (Grade grade : Grade.values()) {
+            for (Grade grade : metal.grades()) {
                 ToolSet set = ModItems.tools(metal, grade);
                 for (GearType type : GearType.values())
                     addItem(type.item(set), spanish ? spanishName(type, metal, grade) : englishName(type, metal, grade));
@@ -71,19 +71,19 @@ public class ModLanguageProvider extends LanguageProvider {
     }
 
     private static String englishName(GearType type, GradedMetal metal, Grade grade) {
-        return capitalize(grade.id()) + " " + capitalize(metal.gearName()) + " " + type.englishName();
+        return capitalize(metal.gradeId(grade)) + " " + capitalize(metal.gearName()) + " " + type.englishName();
     }
 
     private static String englishName(ArmorPiece piece, GradedMetal metal, Grade grade) {
-        return capitalize(grade.id()) + " " + capitalize(metal.gearName()) + " " + piece.englishName();
+        return capitalize(metal.gradeId(grade)) + " " + capitalize(metal.gearName()) + " " + piece.englishName();
     }
 
     private static String spanishName(GearType type, GradedMetal metal, Grade grade) {
-        return type.spanishName() + " de " + metal.spanishName() + " " + grade.spanishStem() + type.spanishEnding();
+        return type.spanishName() + " de " + metal.spanishName() + " " + metal.spanishStem(grade) + type.spanishEnding();
     }
 
     private static String spanishName(ArmorPiece piece, GradedMetal metal, Grade grade) {
-        return piece.spanishName() + " de " + metal.spanishName() + " " + grade.spanishStem() + piece.spanishEnding();
+        return piece.spanishName() + " de " + metal.spanishName() + " " + metal.spanishStem(grade) + piece.spanishEnding();
     }
 
     private static String capitalize(String text) {

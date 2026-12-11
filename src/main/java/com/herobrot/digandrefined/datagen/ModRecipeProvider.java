@@ -42,7 +42,7 @@ public class ModRecipeProvider extends RecipeProvider {
         cook(ModItems.PURE_RAW_GOLD, ModItems.PURE_GOLD_INGOT, PURE_XP);
 
         for (GradedMetal metal : GradedMetal.values())
-            for (Grade grade : Grade.values()) {
+            for (Grade grade : metal.grades()) {
                 TagKey<Item> material = metal.repairTag(grade);
                 toolSet(material, ModItems.tools(metal, grade));
                 armorSet(material, ModItems.armor(metal, grade));

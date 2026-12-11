@@ -59,7 +59,7 @@ public class ModItems {
         for (GradedMetal metal : GradedMetal.values()) {
             Map<Grade, ToolSet> toolsByGrade = new EnumMap<>(Grade.class);
             Map<Grade, ArmorSet> armorByGrade = new EnumMap<>(Grade.class);
-            for (Grade grade : Grade.values()) {
+            for (Grade grade : metal.grades()) {
                 toolsByGrade.put(grade, createToolSet(metal, grade));
                 armorByGrade.put(grade, createArmorSet(metal, grade));
             }
@@ -84,10 +84,9 @@ public class ModItems {
         return item(name, props -> props.cookingFuel(burnTime));
     }
 
-    // LOOORD, MOJANG, MASTER OF PROGRAMAR MAL AAAAAAAAAAAAA
     private static DeferredItem<@NotNull Item> spear(String name, GradedMetal metal, Grade grade, ToolMaterial material) {
         SpearStats s = metal.spear();
-        double damage = GradedMaterials.scaledBaseDamage(material, grade, 0.0f) + material.attackDamageBonus();
+        double damage = GradedMaterials.scaledBaseDamage(material, metal.multiplier(grade), 0.0f) + material.attackDamageBonus();
         double speed = 1.0 / s.attackDuration() - 4.0;
         return item(name, props -> props.spear(material, s.attackDuration(), s.damageMultiplier(),
                         s.delay(), s.dismountTime(), s.dismountThreshold(), s.knockbackTime(),
@@ -103,25 +102,26 @@ public class ModItems {
 
     private static ToolSet createToolSet(GradedMetal metal, Grade grade) {
         ToolMaterial material = GradedMaterials.tool(metal, grade);
-        String prefix = grade.id() + "_" + metal.gearName() + "_";
+        float multiplier = metal.multiplier(grade);
+        String prefix = metal.gradeId(grade) + "_" + metal.gearName() + "_";
         return new ToolSet(
                 item(prefix + "pickaxe", props -> props.pickaxe(material,
-                        GradedMaterials.scaledBaseDamage(material, grade, 1.0f), -2.8f)),
+                        GradedMaterials.scaledBaseDamage(material, multiplier, 1.0f), -2.8f)),
                 item(prefix + "axe", props -> props.axe(material,
-                        GradedMaterials.scaledBaseDamage(material, grade, metal.axeDamage()), metal.axeSpeed())),
+                        GradedMaterials.scaledBaseDamage(material, multiplier, metal.axeDamage()), metal.axeSpeed())),
                 item(prefix + "shovel", props -> props.shovel(material,
-                        GradedMaterials.scaledBaseDamage(material, grade, 1.5f), -3.0f)),
+                        GradedMaterials.scaledBaseDamage(material, multiplier, 1.5f), -3.0f)),
                 item(prefix + "hoe", props -> props.hoe(material,
-                        GradedMaterials.scaledBaseDamage(material, grade, metal.hoeDamage()), metal.hoeSpeed())),
+                        GradedMaterials.scaledBaseDamage(material, multiplier, metal.hoeDamage()), metal.hoeSpeed())),
                 item(prefix + "sword", props -> props.sword(material,
-                        GradedMaterials.scaledBaseDamage(material, grade, 3.0f), -2.4f)),
+                        GradedMaterials.scaledBaseDamage(material, multiplier, 3.0f), -2.4f)),
                 spear(prefix + "spear", metal, grade, material)
         );
     }
 
     private static ArmorSet createArmorSet(GradedMetal metal, Grade grade) {
         ArmorMaterial material = GradedMaterials.armor(metal, grade);
-        String prefix = grade.id() + "_" + metal.gearName() + "_";
+        String prefix = metal.gradeId(grade) + "_" + metal.gearName() + "_";
         return new ArmorSet(
                 armorPiece(prefix + "helmet", material, ArmorType.HELMET, metal, grade),
                 armorPiece(prefix + "chestplate", material, ArmorType.CHESTPLATE, metal, grade),
@@ -131,7 +131,7 @@ public class ModItems {
     }
 
     private static DeferredItem<@NotNull Item> armorPiece(String name, ArmorMaterial material, ArmorType type, GradedMetal metal, Grade grade) {
-        int durability = grade.scale(type.getDurability(metal.armorBase().durability()));
+        int durability = metal.scale(grade, type.getDurability(metal.armorBase().durability()));
         return item(name, props -> props.humanoidArmor(material, type).durability(durability));
     }
 
