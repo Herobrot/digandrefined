@@ -2,7 +2,6 @@ package com.herobrot.digandrefined.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
-import com.herobrot.digandrefined.DigandRefined;
 import com.herobrot.digandrefined.item.*;
 import com.herobrot.digandrefined.registry.ModItems;
 import com.herobrot.digandrefined.registry.ModTags;
@@ -15,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class ModItemTagsProvider extends ItemTagsProvider {
     public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, DigandRefined.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

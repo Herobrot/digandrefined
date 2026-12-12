@@ -11,14 +11,14 @@ import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 public class DataGenerators {
     public static void gatherClientData(GatherDataEvent.Client event) {
-        event.createProvider(output -> new ModLanguageProvider(output, "en_us"));
-        event.createProvider(output -> new ModLanguageProvider(output, "es_es"));
-        event.createProvider(ModModelProvider::new);
+        event.addProvider(output -> new ModLanguageProvider(output, "en_us"));
+        event.addProvider(output -> new ModLanguageProvider(output, "es_es"));
+        event.addProvider(ModModelProvider::new);
     }
 
     public static void gatherServerData(GatherDataEvent.Server event) {
-        event.createProvider(ModItemTagsProvider::new);
-        event.createProvider(ModBlockTagsProvider::new);
+        event.addProvider(ModItemTagsProvider::new);
+        event.addProvider(ModBlockTagsProvider::new);
     }
 
     public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {

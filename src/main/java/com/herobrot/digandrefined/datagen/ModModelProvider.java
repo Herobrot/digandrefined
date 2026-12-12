@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 public class ModModelProvider extends ModelProvider {
-    public ModModelProvider(PackOutput output) { super(output, DigandRefined.MODID); }
+    public ModModelProvider(PackOutput output) { super(output); }
 
     @Override
     protected void registerModels(@NotNull BlockModelGenerators blockModels, @NotNull ItemModelGenerators itemModels) {

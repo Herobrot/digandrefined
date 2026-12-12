@@ -14,7 +14,7 @@ public class ModLanguageProvider extends LanguageProvider {
     private final String lang;
 
     public ModLanguageProvider(PackOutput output, String locale) {
-        super(output, DigandRefined.MODID, locale);
+        super(output, locale);
         this.lang = locale;
     }
 
