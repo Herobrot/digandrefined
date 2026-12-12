@@ -1,9 +1,7 @@
 package com.herobrot.digandrefined;
 
 import com.herobrot.digandrefined.datagen.DataGenerators;
-import com.herobrot.digandrefined.registry.ModCreativeTabs;
-import com.herobrot.digandrefined.registry.ModItems;
-import com.herobrot.digandrefined.registry.ModLootFunctions;
+import com.herobrot.digandrefined.registry.*;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
@@ -20,6 +18,8 @@ public class DigandRefined {
 
     public DigandRefined(IEventBus modEventBus, ModContainer modContainer) {
         ModItems.ITEMS.register(modEventBus);
+        ModBlocks.BLOCKS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModLootFunctions.FUNCTIONS.register(modEventBus);
         modEventBus.addListener(DataGenerators::gatherClientData);

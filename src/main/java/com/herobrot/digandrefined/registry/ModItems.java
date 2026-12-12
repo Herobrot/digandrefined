@@ -8,6 +8,7 @@ import com.herobrot.digandrefined.DigandRefined;
 import com.herobrot.digandrefined.item.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterial;
@@ -54,6 +55,9 @@ public class ModItems {
     // Equipamiento (material -> grado -> herramientas -> armadura)
     private static final Map<GradedMetal, Map<Grade, ToolSet>> TOOLS = new EnumMap<>(GradedMetal.class);
     private static final Map<GradedMetal, Map<Grade, ArmorSet>> ARMOR = new EnumMap<>(GradedMetal.class);
+
+    // Bloques
+    public static final DeferredItem<@NotNull BlockItem> FORGE = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE);
 
     static {
         for (GradedMetal metal : GradedMetal.values()) {

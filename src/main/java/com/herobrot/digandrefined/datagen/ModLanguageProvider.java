@@ -4,6 +4,7 @@ import java.util.Locale;
 
 import com.herobrot.digandrefined.DigandRefined;
 import com.herobrot.digandrefined.item.*;
+import com.herobrot.digandrefined.registry.ModBlocks;
 import com.herobrot.digandrefined.registry.ModItems;
 
 import net.minecraft.data.PackOutput;
@@ -40,6 +41,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.PURE_GOLD_INGOT, "Lingote de oro puro");
             addItem(ModItems.IMPURE_DIAMOND, "Diamante impuro");
             addItem(ModItems.PURE_DIAMOND, "Diamante puro");
+            addBlock(ModBlocks.FORGE, "Fragua");
+            add("container.digandrefined.forge", "Fragua");
         } else {
             addItem(ModItems.IMPURE_COAL, "Impure Coal");
             addItem(ModItems.PURE_COAL, "Pure Coal");
@@ -57,6 +60,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.PURE_GOLD_INGOT, "Pure Gold Ingot");
             addItem(ModItems.IMPURE_DIAMOND, "Impure Diamond");
             addItem(ModItems.PURE_DIAMOND, "Pure Diamond");
+            addBlock(ModBlocks.FORGE, "Forge");
+            add("container.digandrefined.forge", "Forge");
         }
 
         for (GradedMetal metal : GradedMetal.values())

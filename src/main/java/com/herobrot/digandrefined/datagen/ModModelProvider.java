@@ -5,12 +5,14 @@ import com.herobrot.digandrefined.item.ArmorSet;
 import com.herobrot.digandrefined.item.Grade;
 import com.herobrot.digandrefined.item.GradedMetal;
 import com.herobrot.digandrefined.item.ToolSet;
+import com.herobrot.digandrefined.registry.ModBlocks;
 import com.herobrot.digandrefined.registry.ModItems;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.trim.TrimMaterials;
@@ -19,9 +21,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 public class ModModelProvider extends ModelProvider {
-    public ModModelProvider(PackOutput output) {
-        super(output, DigandRefined.MODID);
-    }
+    public ModModelProvider(PackOutput output) { super(output, DigandRefined.MODID); }
 
     @Override
     protected void registerModels(@NotNull BlockModelGenerators blockModels, @NotNull ItemModelGenerators itemModels) {
@@ -52,6 +52,8 @@ public class ModModelProvider extends ModelProvider {
                 itemModels.generateDynamicTrimmableArmorSet(armor.helmet().get(), armor.chestplate().get(),
                         armor.leggings().get(), armor.boots().get(), trimTransform(metal));
             }
+
+        blockModels.createFurnace(ModBlocks.FORGE.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
     }
 
     @SafeVarargs
