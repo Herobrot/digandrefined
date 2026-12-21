@@ -1,0 +1,8 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "minecraft:iron_hoe",
+  "result": {
+    "id": "minecraft:iron_ingot"
+  }
+}

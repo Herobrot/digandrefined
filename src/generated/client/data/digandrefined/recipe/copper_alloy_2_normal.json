@@ -1,0 +1,13 @@
+{
+  "type": "digandrefined:alloying",
+  "cookingtime": 250,
+  "experience": 1.4,
+  "ingredients": [
+    "minecraft:raw_copper",
+    "minecraft:raw_copper"
+  ],
+  "result": {
+    "id": "digandrefined:pure_copper_ingot"
+  },
+  "show_notification": false
+}

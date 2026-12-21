@@ -1,0 +1,13 @@
+{
+  "type": "digandrefined:alloying",
+  "cookingtime": 250,
+  "experience": 2.0,
+  "ingredients": [
+    "minecraft:raw_gold",
+    "minecraft:raw_gold"
+  ],
+  "result": {
+    "id": "digandrefined:pure_gold_ingot"
+  },
+  "show_notification": false
+}

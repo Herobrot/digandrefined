@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rough_copper_spear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "digandrefined:rough_copper_spear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "digandrefined:rough_copper_spear_recycling"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rough_copper_spear"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "digandrefined:rough_copper_spear_recycling"
+    ]
+  }
+}

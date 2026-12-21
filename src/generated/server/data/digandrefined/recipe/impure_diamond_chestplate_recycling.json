@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "digandrefined:impure_diamond_chestplate",
+  "result": {
+    "count": 5,
+    "id": "digandrefined:impure_diamond"
+  }
+}

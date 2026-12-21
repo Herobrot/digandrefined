@@ -1,0 +1,8 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "minecraft:diamond_hoe",
+  "result": {
+    "id": "minecraft:diamond"
+  }
+}

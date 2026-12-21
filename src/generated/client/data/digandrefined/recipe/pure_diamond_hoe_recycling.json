@@ -1,0 +1,8 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "digandrefined:pure_diamond_hoe",
+  "result": {
+    "id": "digandrefined:pure_diamond"
+  }
+}

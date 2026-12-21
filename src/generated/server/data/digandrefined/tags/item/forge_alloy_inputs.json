@@ -1,0 +1,13 @@
+{
+  "values": [
+    "digandrefined:impure_raw_iron",
+    "minecraft:raw_iron",
+    "digandrefined:pure_raw_iron",
+    "digandrefined:rough_copper",
+    "minecraft:raw_copper",
+    "digandrefined:pure_raw_copper",
+    "digandrefined:impure_raw_gold",
+    "minecraft:raw_gold",
+    "digandrefined:pure_raw_gold"
+  ]
+}

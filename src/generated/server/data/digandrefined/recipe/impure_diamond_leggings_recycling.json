@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "digandrefined:impure_diamond_leggings",
+  "result": {
+    "count": 4,
+    "id": "digandrefined:impure_diamond"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "digandrefined:alloying",
+  "cookingtime": 225,
+  "experience": 2.4499998,
+  "ingredients": [
+    "digandrefined:pure_raw_iron",
+    "minecraft:raw_iron",
+    "minecraft:raw_iron"
+  ],
+  "result": {
+    "count": 2,
+    "id": "digandrefined:pure_iron_ingot"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "minecraft:copper_helmet",
+  "result": {
+    "count": 3,
+    "id": "minecraft:copper_ingot"
+  }
+}

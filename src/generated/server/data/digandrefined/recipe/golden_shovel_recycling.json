@@ -1,0 +1,8 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "minecraft:golden_shovel",
+  "result": {
+    "id": "digandrefined:impure_gold_ingot"
+  }
+}

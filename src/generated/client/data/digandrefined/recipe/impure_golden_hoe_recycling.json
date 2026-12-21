@@ -1,0 +1,8 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "digandrefined:impure_golden_hoe",
+  "result": {
+    "id": "digandrefined:impure_gold_ingot"
+  }
+}

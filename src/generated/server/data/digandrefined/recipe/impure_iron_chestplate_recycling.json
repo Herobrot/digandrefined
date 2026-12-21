@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "digandrefined:impure_iron_chestplate",
+  "result": {
+    "count": 5,
+    "id": "digandrefined:impure_iron_ingot"
+  }
+}

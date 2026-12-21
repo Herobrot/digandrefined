@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "minecraft:copper_chestplate",
+  "result": {
+    "count": 5,
+    "id": "minecraft:copper_ingot"
+  }
+}

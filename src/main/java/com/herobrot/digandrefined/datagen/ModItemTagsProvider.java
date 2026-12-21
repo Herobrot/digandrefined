@@ -1,5 +1,6 @@
 package com.herobrot.digandrefined.datagen;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import com.herobrot.digandrefined.item.*;
@@ -7,8 +8,12 @@ import com.herobrot.digandrefined.registry.ModItems;
 import com.herobrot.digandrefined.registry.ModTags;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import org.jetbrains.annotations.NotNull;
 
@@ -43,6 +48,16 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.IMPURE_COAL).add(ModItems.IMPURE_COAL.key());
         tag(ModTags.PURE_COAL).add(ModItems.PURE_COAL.key());
 
+        for (ResourceKey<Item> key : List.of(
+                ModItems.IMPURE_RAW_IRON.key(), itemKey(Items.RAW_IRON), ModItems.PURE_RAW_IRON.key(),
+                ModItems.ROUGH_COPPER.key(), itemKey(Items.RAW_COPPER), ModItems.PURE_RAW_COPPER.key(),
+                ModItems.IMPURE_RAW_GOLD.key(), itemKey(Items.RAW_GOLD), ModItems.PURE_RAW_GOLD.key()))
+            tag(ModTags.FORGE_ALLOY_INPUTS).add(key);
+        tag(ModTags.ALLOY_FUELS)
+                .addTag(ItemTags.COALS)
+                .addTag(ModTags.IMPURE_COAL)
+                .addTag(ModTags.PURE_COAL);
+
         tag(ItemTags.TRIM_MATERIALS).add(ModItems.IMPURE_DIAMOND.key());
         tag(ModTags.IMPURE_DIAMOND).add(ModItems.IMPURE_DIAMOND.key());
         tag(ItemTags.TRIM_MATERIALS).add(ModItems.PURE_DIAMOND.key());
@@ -74,5 +89,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 tag(ItemTags.TRIMMABLE_ARMOR).add(armor.boots().key());
             }
         }
+    }
+
+    private static ResourceKey<Item> itemKey(Item item) {
+        return BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow();
     }
 }

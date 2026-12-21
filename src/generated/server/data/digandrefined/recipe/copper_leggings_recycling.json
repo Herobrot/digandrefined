@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "minecraft:copper_leggings",
+  "result": {
+    "count": 4,
+    "id": "minecraft:copper_ingot"
+  }
+}

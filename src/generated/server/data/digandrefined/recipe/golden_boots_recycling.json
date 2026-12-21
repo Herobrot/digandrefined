@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "minecraft:golden_boots",
+  "result": {
+    "count": 2,
+    "id": "minecraft:gold_ingot"
+  }
+}

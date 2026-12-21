@@ -19,9 +19,14 @@ public class DigandRefined {
     public DigandRefined(IEventBus modEventBus, ModContainer modContainer) {
         ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
+        ModRecipeTypes.TYPES.register(modEventBus);
+        ModRecipeTypes.SERIALIZERS.register(modEventBus);
+        ModRecipeTypes.CATEGORIES.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModLootFunctions.FUNCTIONS.register(modEventBus);
+        modEventBus.addListener(ModRecipePropertySets::register);
         modEventBus.addListener(DataGenerators::gatherClientData);
         modEventBus.addListener(DataGenerators::gatherServerData);
         modEventBus.addListener(DataGenerators::gatherRegistries);

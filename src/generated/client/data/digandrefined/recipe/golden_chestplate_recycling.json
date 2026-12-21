@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "minecraft:golden_chestplate",
+  "result": {
+    "count": 5,
+    "id": "minecraft:gold_ingot"
+  }
+}

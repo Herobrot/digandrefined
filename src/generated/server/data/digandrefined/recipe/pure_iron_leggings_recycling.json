@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "digandrefined:pure_iron_leggings",
+  "result": {
+    "count": 4,
+    "id": "digandrefined:pure_iron_ingot"
+  }
+}

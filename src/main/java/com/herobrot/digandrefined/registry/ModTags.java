@@ -25,6 +25,9 @@ public class ModTags {
     public static final TagKey<Item> IMPURE_COAL = tag("coals/impure");
     public static final TagKey<Item> PURE_COAL = tag("coals/pure");
 
+    public static final TagKey<Item> FORGE_ALLOY_INPUTS = tag("forge_alloy_inputs");
+    public static final TagKey<Item> ALLOY_FUELS = tag("alloy_fuels");
+
     public static final TagKey<Item> IMPURE_DIAMOND = tag("gems/diamond/impure");
     public static final TagKey<Item> PURE_DIAMOND = tag("gems/diamond/pure");
 

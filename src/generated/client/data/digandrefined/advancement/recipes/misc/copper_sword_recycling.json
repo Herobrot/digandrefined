@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_copper_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:copper_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "digandrefined:copper_sword_recycling"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_copper_sword"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "digandrefined:copper_sword_recycling"
+    ]
+  }
+}

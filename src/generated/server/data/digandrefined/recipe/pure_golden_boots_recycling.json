@@ -1,0 +1,9 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "digandrefined:pure_golden_boots",
+  "result": {
+    "count": 2,
+    "id": "digandrefined:pure_gold_ingot"
+  }
+}

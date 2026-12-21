@@ -1,0 +1,8 @@
+{
+  "type": "digandrefined:recycling",
+  "cookingtime": 200,
+  "ingredient": "digandrefined:rough_copper_spear",
+  "result": {
+    "id": "minecraft:copper_ingot"
+  }
+}
