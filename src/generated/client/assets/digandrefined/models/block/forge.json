@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "digandrefined:block/forge_front",
-    "side": "digandrefined:block/forge_side",
-    "top": "digandrefined:block/forge_top"
-  }
-}
