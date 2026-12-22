@@ -52,6 +52,10 @@ public class ModItems {
     public static final DeferredItem<@NotNull Item> IMPURE_DIAMOND = trimMaterial("impure_diamond", TrimMaterials.DIAMOND);
     public static final DeferredItem<@NotNull Item> PURE_DIAMOND = trimMaterial("pure_diamond", TrimMaterials.DIAMOND);
 
+    // Netherita
+    public static final DeferredItem<@NotNull Item> PURE_NETHERITE_SCRAP = item("pure_netherite_scrap", Item.Properties::fireResistant);
+    public static final DeferredItem<@NotNull Item> REFINED_NETHERITE_INGOT = item("refined_netherite_ingot", props -> props.fireResistant().trimMaterial(TrimMaterials.NETHERITE));
+
     // Equipamiento (material -> grado -> herramientas -> armadura)
     private static final Map<GradedMetal, Map<Grade, ToolSet>> TOOLS = new EnumMap<>(GradedMetal.class);
     private static final Map<GradedMetal, Map<Grade, ArmorSet>> ARMOR = new EnumMap<>(GradedMetal.class);
@@ -92,7 +96,7 @@ public class ModItems {
         SpearStats s = metal.spear();
         double damage = GradedMaterials.scaledBaseDamage(material, metal.multiplier(grade), 0.0f) + material.attackDamageBonus();
         double speed = 1.0 / s.attackDuration() - 4.0;
-        return item(name, props -> props.spear(material, s.attackDuration(), s.damageMultiplier(),
+        return gear(name, metal, props -> props.spear(material, s.attackDuration(), s.damageMultiplier(),
                         s.delay(), s.dismountTime(), s.dismountThreshold(), s.knockbackTime(),
                         s.knockbackThreshold(), s.damageTime(), s.damageThreshold())
                 .attributes(ItemAttributeModifiers.builder()
@@ -109,15 +113,15 @@ public class ModItems {
         float multiplier = metal.multiplier(grade);
         String prefix = metal.gradeId(grade) + "_" + metal.gearName() + "_";
         return new ToolSet(
-                item(prefix + "pickaxe", props -> props.pickaxe(material,
+                gear(prefix + "pickaxe", metal, props -> props.pickaxe(material,
                         GradedMaterials.scaledBaseDamage(material, multiplier, 1.0f), -2.8f)),
-                item(prefix + "axe", props -> props.axe(material,
+                gear(prefix + "axe", metal, props -> props.axe(material,
                         GradedMaterials.scaledBaseDamage(material, multiplier, metal.axeDamage()), metal.axeSpeed())),
-                item(prefix + "shovel", props -> props.shovel(material,
+                gear(prefix + "shovel", metal, props -> props.shovel(material,
                         GradedMaterials.scaledBaseDamage(material, multiplier, 1.5f), -3.0f)),
-                item(prefix + "hoe", props -> props.hoe(material,
+                gear(prefix + "hoe", metal, props -> props.hoe(material,
                         GradedMaterials.scaledBaseDamage(material, multiplier, metal.hoeDamage()), metal.hoeSpeed())),
-                item(prefix + "sword", props -> props.sword(material,
+                gear(prefix + "sword", metal, props -> props.sword(material,
                         GradedMaterials.scaledBaseDamage(material, multiplier, 3.0f), -2.4f)),
                 spear(prefix + "spear", metal, grade, material)
         );
@@ -136,10 +140,17 @@ public class ModItems {
 
     private static DeferredItem<@NotNull Item> armorPiece(String name, ArmorMaterial material, ArmorType type, GradedMetal metal, Grade grade) {
         int durability = metal.scale(grade, type.getDurability(metal.armorBase().durability()));
-        return item(name, props -> props.humanoidArmor(material, type).durability(durability));
+        return gear(name, metal, props -> props.humanoidArmor(material, type).durability(durability));
     }
 
     private static DeferredItem<@NotNull Item> trimMaterial(String name, ResourceKey<TrimMaterial> material) {
         return item(name, props -> props.trimMaterial(material));
+    }
+
+    private static DeferredItem<@NotNull Item> gear(String name, GradedMetal metal, UnaryOperator<Item.Properties> setup) {
+        return item(name, props -> {
+            Item.Properties built = setup.apply(props);
+            return metal == GradedMetal.NETHERITE ? built.fireResistant() : built;
+        });
     }
 }

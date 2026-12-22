@@ -94,6 +94,28 @@ public enum GradedMetal {
                     10.0f,
                     4.6f
             )
+    ),
+    NETHERITE(ToolMaterial.NETHERITE,
+            ArmorMaterials.NETHERITE,
+            "netherite",
+            "netherita",
+            5.0f,
+            -3.0f,
+            -4.0f,
+            0.0f,
+            ModTags.REFINED_NETHERITE_INGOT,
+            ModTags.REFINED_NETHERITE_INGOT,
+            new SpearStats(
+                    1.15f,
+                    1.2f,
+                    0.4f,
+                    2.5f,
+                    9.0f,
+                    5.5f,
+                    5.1f,
+                    8.75f,
+                    4.6f
+            )
     );
 
     private final ToolMaterial toolBase;
@@ -148,13 +170,31 @@ public enum GradedMetal {
 
     private boolean isRough(Grade grade) { return this == COPPER && grade == Grade.IMPURE; }
 
-    public Grade[] grades() { return this == COPPER ? new Grade[]{Grade.IMPURE} : Grade.values(); }
+    public Grade[] grades() {
+        return this == COPPER ? new Grade[]{Grade.IMPURE}
+                : this == NETHERITE ? new Grade[]{Grade.PURE}
+                : Grade.values();
+    }
 
     public float multiplier(Grade grade) { return isRough(grade) ? ROUGH_MULTIPLIER : grade.multiplier(); }
 
     public int scale(Grade grade, int value) { return Math.max(1, Math.round(value * multiplier(grade))); }
 
-    public String gradeId(Grade grade) { return isRough(grade) ? "rough" : grade.id(); }
+    public String gradeId(Grade grade) {
+        return isRough(grade) ? "rough"
+                : this == NETHERITE ? "refined"
+                : grade.id();
+    }
 
-    public String spanishStem(Grade grade) { return isRough(grade) ? "robust" : grade.spanishStem(); }
+    public String spanishStem(Grade grade) {
+        return isRough(grade) ? "robust"
+                : this == NETHERITE ? "refinad"
+                : grade.spanishStem();
+    }
+
+    public String spanishEnding(String pieceEnding) { return this == NETHERITE ? "a" : pieceEnding; }
+
+    public boolean craftable() { return this != NETHERITE; }
+
+    public boolean recyclable() { return this != NETHERITE; }
 }

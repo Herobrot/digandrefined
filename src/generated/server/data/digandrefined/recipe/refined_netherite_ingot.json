@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "refined_netherite_ingot",
+  "ingredients": [
+    "digandrefined:pure_netherite_scrap",
+    "digandrefined:pure_netherite_scrap",
+    "digandrefined:pure_netherite_scrap",
+    "digandrefined:pure_netherite_scrap",
+    "digandrefined:pure_gold_ingot",
+    "digandrefined:pure_gold_ingot",
+    "digandrefined:pure_gold_ingot",
+    "digandrefined:pure_gold_ingot"
+  ],
+  "result": {
+    "id": "digandrefined:refined_netherite_ingot"
+  }
+}

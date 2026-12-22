@@ -31,6 +31,8 @@ public class ModTags {
     public static final TagKey<Item> IMPURE_DIAMOND = tag("gems/diamond/impure");
     public static final TagKey<Item> PURE_DIAMOND = tag("gems/diamond/pure");
 
+    public static final TagKey<Item> REFINED_NETHERITE_INGOT = tag("ingots/netherite/refined");
+
     public static final TagKey<Item> PICKAXE_IMPURE = tag("pickaxe_grade/impure");
     public static final TagKey<Item> PICKAXE_PURE = tag("pickaxe_grade/pure");
 

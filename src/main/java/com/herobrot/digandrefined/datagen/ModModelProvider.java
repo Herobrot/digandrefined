@@ -1,6 +1,5 @@
 package com.herobrot.digandrefined.datagen;
 
-import com.herobrot.digandrefined.DigandRefined;
 import com.herobrot.digandrefined.item.ArmorSet;
 import com.herobrot.digandrefined.item.Grade;
 import com.herobrot.digandrefined.item.GradedMetal;
@@ -32,7 +31,8 @@ public class ModModelProvider extends ModelProvider {
                 ModItems.ROUGH_COPPER_INGOT, ModItems.PURE_COPPER_INGOT,
                 ModItems.IMPURE_RAW_GOLD, ModItems.PURE_RAW_GOLD,
                 ModItems.IMPURE_GOLD_INGOT, ModItems.PURE_GOLD_INGOT,
-                ModItems.IMPURE_DIAMOND, ModItems.PURE_DIAMOND);
+                ModItems.IMPURE_DIAMOND, ModItems.PURE_DIAMOND,
+                ModItems.PURE_NETHERITE_SCRAP, ModItems.REFINED_NETHERITE_INGOT);
 
         for (GradedMetal metal : GradedMetal.values())
             for (Grade grade : metal.grades()) {
@@ -67,6 +67,7 @@ public class ModModelProvider extends ModelProvider {
             case IRON -> new PaletteTransform(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER);
             case GOLD -> new PaletteTransform(TrimMaterials.Palette.GOLD, TrimMaterials.Palette.GOLD_DARKER);
             case DIAMOND -> new PaletteTransform(TrimMaterials.Palette.DIAMOND, TrimMaterials.Palette.DIAMOND_DARKER);
+            case NETHERITE -> new PaletteTransform(TrimMaterials.Palette.NETHERITE, TrimMaterials.Palette.NETHERITE_DARKER);
         };
     }
 }

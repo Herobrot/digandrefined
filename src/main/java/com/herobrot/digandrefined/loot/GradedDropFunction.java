@@ -93,7 +93,8 @@ public class GradedDropFunction extends LootItemConditionalFunction.ContextUser 
             for (PickMaterial material : PickMaterial.values())
                 if (tool.is(material.tag())) {
                     String grade = tool.is(ModTags.PICKAXE_IMPURE)
-                            ? material.impureKey() : tool.is(ModTags.PICKAXE_PURE) ? "pure" : "normal";
+                            ? material.impureKey() : tool.is(ModTags.PICKAXE_PURE)
+                            ? material.pureKey() : "normal";
                     GradeWeights found = lookup(material.id(), grade);
                     if (found != null) return found;
                     break;

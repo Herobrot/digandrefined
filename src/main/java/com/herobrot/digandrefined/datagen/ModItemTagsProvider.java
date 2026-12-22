@@ -53,6 +53,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.ROUGH_COPPER.key(), itemKey(Items.RAW_COPPER), ModItems.PURE_RAW_COPPER.key(),
                 ModItems.IMPURE_RAW_GOLD.key(), itemKey(Items.RAW_GOLD), ModItems.PURE_RAW_GOLD.key()))
             tag(ModTags.FORGE_ALLOY_INPUTS).add(key);
+
         tag(ModTags.ALLOY_FUELS)
                 .addTag(ItemTags.COALS)
                 .addTag(ModTags.IMPURE_COAL)
@@ -62,6 +63,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.IMPURE_DIAMOND).add(ModItems.IMPURE_DIAMOND.key());
         tag(ItemTags.TRIM_MATERIALS).add(ModItems.PURE_DIAMOND.key());
         tag(ModTags.PURE_DIAMOND).add(ModItems.PURE_DIAMOND.key());
+        tag(ModTags.REFINED_NETHERITE_INGOT).add(ModItems.REFINED_NETHERITE_INGOT.key());
+        tag(ItemTags.TRIM_MATERIALS).add(ModItems.REFINED_NETHERITE_INGOT.key());
 
         for (PickMaterial material : PickMaterial.values())
             tag(material.tag()).add(material.vanillaPickaxeKey());

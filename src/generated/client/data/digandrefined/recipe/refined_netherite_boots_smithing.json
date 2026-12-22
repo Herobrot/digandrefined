@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "digandrefined:refined_netherite_ingot",
+  "base": "digandrefined:pure_diamond_boots",
+  "result": {
+    "id": "digandrefined:refined_netherite_boots"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

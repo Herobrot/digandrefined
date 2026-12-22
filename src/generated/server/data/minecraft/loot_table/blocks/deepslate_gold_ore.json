@@ -63,6 +63,11 @@
                         "impure": 45,
                         "normal": 41,
                         "pure": 14
+                      },
+                      "refined": {
+                        "impure": 20,
+                        "normal": 50,
+                        "pure": 30
                       }
                     }
                   }

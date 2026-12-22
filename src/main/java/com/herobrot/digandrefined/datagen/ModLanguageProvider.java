@@ -41,6 +41,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.PURE_GOLD_INGOT, "Lingote de oro puro");
             addItem(ModItems.IMPURE_DIAMOND, "Diamante impuro");
             addItem(ModItems.PURE_DIAMOND, "Diamante puro");
+            addItem(ModItems.PURE_NETHERITE_SCRAP, "Fragmento de netherita puro");
+            addItem(ModItems.REFINED_NETHERITE_INGOT, "Lingote de netherita refinada");
             addBlock(ModBlocks.FORGE, "Fragua");
             add("container.digandrefined.forge", "Fragua");
         } else {
@@ -60,6 +62,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.PURE_GOLD_INGOT, "Pure Gold Ingot");
             addItem(ModItems.IMPURE_DIAMOND, "Impure Diamond");
             addItem(ModItems.PURE_DIAMOND, "Pure Diamond");
+            addItem(ModItems.PURE_NETHERITE_SCRAP, "Pure Netherite Scrap");
+            addItem(ModItems.REFINED_NETHERITE_INGOT, "Refined Netherite Ingot");
             addBlock(ModBlocks.FORGE, "Forge");
             add("container.digandrefined.forge", "Forge");
         }
@@ -84,11 +88,13 @@ public class ModLanguageProvider extends LanguageProvider {
     }
 
     private static String spanishName(GearType type, GradedMetal metal, Grade grade) {
-        return type.spanishName() + " de " + metal.spanishName() + " " + metal.spanishStem(grade) + type.spanishEnding();
+        return type.spanishName() + " de " + metal.spanishName() + " " + metal.spanishStem(grade)
+                + metal.spanishEnding(type.spanishEnding());
     }
 
     private static String spanishName(ArmorPiece piece, GradedMetal metal, Grade grade) {
-        return piece.spanishName() + " de " + metal.spanishName() + " " + metal.spanishStem(grade) + piece.spanishEnding();
+        return piece.spanishName() + " de " + metal.spanishName() + " " + metal.spanishStem(grade)
+                + metal.spanishEnding(piece.spanishEnding());
     }
 
     private static String capitalize(String text) {

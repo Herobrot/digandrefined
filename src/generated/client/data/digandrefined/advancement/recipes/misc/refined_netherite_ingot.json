@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pure_netherite_scrap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "digandrefined:pure_netherite_scrap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "digandrefined:refined_netherite_ingot"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pure_netherite_scrap"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "digandrefined:refined_netherite_ingot"
+    ]
+  }
+}

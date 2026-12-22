@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_refined_netherite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "digandrefined:refined_netherite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "digandrefined:refined_netherite_axe_smithing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_refined_netherite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "digandrefined:refined_netherite_axe_smithing"
+    ]
+  }
+}

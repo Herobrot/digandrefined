@@ -42,6 +42,8 @@ public enum PickMaterial {
 
     public String impureKey() { return this == COPPER ? "rough" : "impure"; }
 
+    public String pureKey() { return this == NETHERITE ? "refined" : "pure"; }
+
     public TagKey<Item> tag() { return tag; }
 
     public ResourceKey<Item> vanillaPickaxeKey() { return vanillaPickaxeKey; }

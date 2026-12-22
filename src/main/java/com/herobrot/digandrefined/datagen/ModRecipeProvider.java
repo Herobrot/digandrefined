@@ -6,11 +6,12 @@ import com.herobrot.digandrefined.recipe.RecyclingRecipe;
 import com.herobrot.digandrefined.registry.ModItems;
 
 import net.minecraft.advancements.Advancement;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.recipes.*;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.EnumMap;
 import java.util.List;
@@ -53,15 +55,18 @@ public class ModRecipeProvider extends RecipeProvider {
         cook(ModItems.IMPURE_RAW_GOLD, ModItems.IMPURE_GOLD_INGOT, IMPURE_XP);
         cook(ModItems.PURE_RAW_GOLD, ModItems.PURE_GOLD_INGOT, PURE_XP);
 
-        for (GradedMetal metal : GradedMetal.values())
+        for (GradedMetal metal : GradedMetal.values()) {
+            if (!metal.craftable()) continue;
             for (Grade grade : metal.grades()) {
                 TagKey<Item> material = metal.repairTag(grade);
                 toolSet(material, ModItems.tools(metal, grade));
                 armorSet(material, ModItems.armor(metal, grade));
             }
+        }
         
         recyclingRecipes();
         alloyingRecipes();
+        netheriteRecipes();
     }
 
     private void cook(ItemLike raw, ItemLike ingot, float xp) {
@@ -103,6 +108,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private void recyclingRecipes() {
         for (GradedMetal metal : GradedMetal.values()) {
+            if (!metal.recyclable()) continue;
             Item[] tools = VANILLA_TOOLS.get(metal);
             Item[] armor = VANILLA_ARMOR.get(metal);
 
@@ -146,6 +152,34 @@ public class ModRecipeProvider extends RecipeProvider {
         }
     }
 
+    private void netheriteRecipes() {
+        shapeless(RecipeCategory.MISC, ModItems.REFINED_NETHERITE_INGOT)
+                .requires(ModItems.PURE_NETHERITE_SCRAP, 4)
+                .requires(ModItems.PURE_GOLD_INGOT, 4)
+                .group("refined_netherite_ingot")
+                .unlockedBy("has_pure_netherite_scrap", hasItem(ModItems.PURE_NETHERITE_SCRAP))
+                .save(output);
+
+        for (GearType type : GearType.values())
+            refinedUpgrade(type.item(ModItems.tools(GradedMetal.DIAMOND, Grade.PURE)),
+                    type.item(ModItems.tools(GradedMetal.NETHERITE, Grade.PURE)),
+                    type == GearType.SWORD || type == GearType.SPEAR ? RecipeCategory.COMBAT : RecipeCategory.TOOLS);
+        for (ArmorPiece piece : ArmorPiece.values())
+            refinedUpgrade(piece.item(ModItems.armor(GradedMetal.DIAMOND, Grade.PURE)),
+                    piece.item(ModItems.armor(GradedMetal.NETHERITE, Grade.PURE)), RecipeCategory.COMBAT);
+    }
+
+    private void refinedUpgrade(ItemLike base, ItemLike result, RecipeCategory category) {
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(base), ingredientOf(ModItems.REFINED_NETHERITE_INGOT), category, result.asItem())
+                .unlocks("has_refined_netherite_ingot", hasItem(ModItems.REFINED_NETHERITE_INGOT))
+                .save(output, ResourceKey.create(Registries.RECIPE, DigandRefined.from(getItemName(result) + "_smithing")));
+    }
+
+    private Criterion<InventoryChangeTrigger.@NotNull TriggerInstance> hasItem(ItemLike item) { return has(item); }
+
+    private static Ingredient ingredientOf(ItemLike item) { return Ingredient.of(item); }
+
     private static int level(Grade grade) { return grade == Grade.IMPURE ? -1 : 1; }
 
     private void recycle(ItemLike piece, GradedMetal metal, int level, int count, boolean degrades) {
@@ -167,6 +201,7 @@ public class ModRecipeProvider extends RecipeProvider {
             case GOLD -> pick(level, ModItems.IMPURE_GOLD_INGOT, Items.GOLD_INGOT, ModItems.PURE_GOLD_INGOT);
             case DIAMOND -> pick(level, ModItems.IMPURE_DIAMOND, Items.DIAMOND, ModItems.PURE_DIAMOND);
             case COPPER -> pick(level, ModItems.ROUGH_COPPER_INGOT, Items.COPPER_INGOT, ModItems.PURE_COPPER_INGOT);
+            case NETHERITE -> throw new IllegalArgumentException("La netherita no se recicla");
         };
     }
 

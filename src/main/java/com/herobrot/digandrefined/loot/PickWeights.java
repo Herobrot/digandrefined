@@ -8,6 +8,7 @@ import com.herobrot.digandrefined.item.PickMaterial;
 public final class PickWeights {
     private static final int[] BASE = {60, 32, 8};
     private static final GradeWeights ROUGH_COPPER_PICK = new GradeWeights(54, 40, 6);
+    private static final GradeWeights REFINED_NETHERITE_PICK = new GradeWeights(20, 50, 30);
     private static final int[] MATERIAL_STEP = {-5, 3, 2};
     private static final int[] GRADE_STEP = {-10, 6, 4};
     private static final int BASE_LEVEL = 1;
@@ -19,11 +20,13 @@ public final class PickWeights {
         for (PickMaterial material : materials) {
             Map<String, GradeWeights> byGrade = new HashMap<>();
             byGrade.put("normal", of(material, 0, false));
+            if (material == PickMaterial.NETHERITE) byGrade.put(material.pureKey(), REFINED_NETHERITE_PICK);
             if (material.graded()) {
                 byGrade.put(material.impureKey(), material == PickMaterial.COPPER
                         ? ROUGH_COPPER_PICK
                         : of(material, -1, noPureWithImpurePick));
-                if (material.hasPureTier()) byGrade.put("pure", of(material, 1, false));
+                if (material.hasPureTier())
+                    byGrade.put(material.pureKey(), of(material, 1, false));
             }
             table.put(material.id(), byGrade);
         }

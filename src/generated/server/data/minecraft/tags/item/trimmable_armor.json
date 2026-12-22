@@ -27,6 +27,10 @@
     "digandrefined:pure_diamond_helmet",
     "digandrefined:pure_diamond_chestplate",
     "digandrefined:pure_diamond_leggings",
-    "digandrefined:pure_diamond_boots"
+    "digandrefined:pure_diamond_boots",
+    "digandrefined:refined_netherite_helmet",
+    "digandrefined:refined_netherite_chestplate",
+    "digandrefined:refined_netherite_leggings",
+    "digandrefined:refined_netherite_boots"
   ]
 }

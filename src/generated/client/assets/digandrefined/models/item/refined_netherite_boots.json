@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "digandrefined:item/refined_netherite_boots"
+  }
+}
