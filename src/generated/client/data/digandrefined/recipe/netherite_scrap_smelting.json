@@ -1,0 +1,12 @@
+{
+  "type": "digandrefined:scrap_smelting",
+  "cookingtime": 200,
+  "experience": 2.0,
+  "ingredient": "minecraft:ancient_debris",
+  "pure_result": {
+    "id": "digandrefined:pure_netherite_scrap"
+  },
+  "result": {
+    "id": "minecraft:netherite_scrap"
+  }
+}

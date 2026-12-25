@@ -3,6 +3,7 @@ package com.herobrot.digandrefined.datagen;
 import com.herobrot.digandrefined.DigandRefined;
 import com.herobrot.digandrefined.item.*;
 import com.herobrot.digandrefined.recipe.RecyclingRecipe;
+import com.herobrot.digandrefined.recipe.ScrapSmeltingRecipe;
 import com.herobrot.digandrefined.registry.ModItems;
 
 import net.minecraft.advancements.Advancement;
@@ -65,6 +66,7 @@ public class ModRecipeProvider extends RecipeProvider {
         }
         
         recyclingRecipes();
+        scrapSmelting();
         alloyingRecipes();
         netheriteRecipes();
     }
@@ -126,6 +128,14 @@ public class ModRecipeProvider extends RecipeProvider {
                     recycle(piece.item(ModItems.armor(metal, grade)), metal, level(grade), ARMOR_INGOTS[i], false);
             }
         }
+    }
+
+    private void scrapSmelting() {
+        SimpleCookingRecipeBuilder.generic(Ingredient.of(Items.ANCIENT_DEBRIS), RecipeCategory.MISC,
+                        CookingBookCategory.MISC, Items.NETHERITE_SCRAP, 2.0f, 200,
+                        ScrapSmeltingRecipe::new)
+                .unlockedBy(getHasName(Items.ANCIENT_DEBRIS), has(Items.ANCIENT_DEBRIS))
+                .save(output, "netherite_scrap_smelting");
     }
 
     private void alloyingRecipes() {

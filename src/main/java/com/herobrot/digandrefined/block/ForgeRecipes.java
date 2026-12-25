@@ -10,6 +10,7 @@ import com.herobrot.digandrefined.registry.ModRecipeTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -21,16 +22,25 @@ import org.jetbrains.annotations.NotNull;
 public final class ForgeRecipes {
     private ForgeRecipes() {}
 
-    public static boolean givesNonNugget(BlastingRecipe recipe) {
-        return !recipe.assemble(new SingleRecipeInput(ItemStack.EMPTY)).is(ItemTags.METAL_NUGGETS);
+    public static boolean isAllowed(BlastingRecipe recipe, boolean unlocked) {
+        ItemStack result = recipe.assemble(new SingleRecipeInput(ItemStack.EMPTY));
+        return !result.is(ItemTags.METAL_NUGGETS) && (!unlocked || !result.is(Items.NETHERITE_SCRAP));
     }
 
-    public static Optional<RecipeHolder<? extends AbstractCookingRecipe>> find(ServerLevel level, SingleRecipeInput input) {
+    public static Optional<RecipeHolder<? extends AbstractCookingRecipe>> find(ServerLevel level, SingleRecipeInput input, boolean unlocked) {
         RecipeMap map = level.recipeAccess().recipeMap();
+
+        if (unlocked) {
+            Optional<RecipeHolder<? extends AbstractCookingRecipe>> scrap = map
+                    .getRecipesFor(ModRecipeTypes.SCRAP_TYPE.get(), input, level)
+                    .<RecipeHolder<? extends AbstractCookingRecipe>>map(holder -> holder)
+                    .findFirst();
+            if (scrap.isPresent()) return scrap;
+        }
 
         Optional<RecipeHolder<? extends AbstractCookingRecipe>> blasting = map
                 .getRecipesFor(RecipeType.BLASTING, input, level)
-                .filter(holder -> givesNonNugget(holder.value()))
+                .filter(holder -> isAllowed(holder.value(), unlocked))
                 .<RecipeHolder<? extends AbstractCookingRecipe>>map(holder -> holder)
                 .findFirst();
         if (blasting.isPresent()) return blasting;

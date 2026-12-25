@@ -3,7 +3,7 @@ package com.herobrot.digandrefined.registry;
 import com.herobrot.digandrefined.DigandRefined;
 import com.herobrot.digandrefined.recipe.AlloyingRecipe;
 import com.herobrot.digandrefined.recipe.RecyclingRecipe;
-
+import com.herobrot.digandrefined.recipe.ScrapSmeltingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -32,6 +32,15 @@ public class ModRecipeTypes {
 
     public static final DeferredHolder<RecipeType<?>, @NotNull RecipeType<@NotNull AlloyingRecipe>> ALLOYING_TYPE =
             TYPES.register("alloying", () -> RecipeType.simple(DigandRefined.from("alloying")));
+
+    public static final DeferredHolder<RecipeType<?>, @NotNull RecipeType<@NotNull ScrapSmeltingRecipe>> SCRAP_TYPE =
+            TYPES.register("scrap_smelting", () -> RecipeType.simple(DigandRefined.from("scrap_smelting")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, @NotNull RecipeSerializer<@NotNull ScrapSmeltingRecipe>> SCRAP_SERIALIZER =
+            SERIALIZERS.register("scrap_smelting", () -> new RecipeSerializer<>(ScrapSmeltingRecipe.MAP_CODEC, ScrapSmeltingRecipe.STREAM_CODEC));
+
+    public static final DeferredHolder<RecipeBookCategory, @NotNull RecipeBookCategory> SCRAP_CATEGORY =
+            CATEGORIES.register("scrap_smelting", RecipeBookCategory::new);
 
     public static final DeferredHolder<RecipeSerializer<?>, @NotNull RecipeSerializer<@NotNull AlloyingRecipe>>
             ALLOYING_SERIALIZER = SERIALIZERS.register("alloying", () ->

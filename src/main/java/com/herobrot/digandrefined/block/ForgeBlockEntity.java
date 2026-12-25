@@ -4,6 +4,7 @@ import java.util.*;
 
 import com.herobrot.digandrefined.recipe.AlloyInput;
 import com.herobrot.digandrefined.recipe.AlloyingRecipe;
+import com.herobrot.digandrefined.recipe.ScrapSmeltingRecipe;
 import com.herobrot.digandrefined.registry.ModBlockEntities;
 import com.herobrot.digandrefined.registry.ModTags;
 import com.mojang.serialization.Codec;
@@ -29,6 +30,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
@@ -53,7 +55,6 @@ import org.jspecify.annotations.Nullable;
 
 public class ForgeBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, RecipeCraftingHolder {
     public static final int SLOT_COUNT = 8;
-
     public static final int DATA_LIT_TIME = 0;
     public static final int DATA_LIT_DURATION = 1;
     public static final int DATA_COOKING_PROGRESS = 2;
@@ -63,42 +64,32 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
     public static final int DATA_LIT_DURATION_B = 6;
     public static final int DATA_UNLOCKED = 7;
     public static final int DATA_COUNT = 8;
-
     public static final int TOGGLE_COOK_ONLY = 1;
     public static final int TOGGLE_ALLOY_ONLY = 2;
-
     private static final int[] FUEL_SLOTS = {1, 5};
     private static final int[] INPUT_SLOTS = {0, 3, 4};
     private static final int[] OUTPUT_SLOTS = {2, 6, 7};
-
     private static final Component DEFAULT_NAME = Component.translatable("container.digandrefined.forge");
-    private static final Codec<Map<ResourceKey<Recipe<?>>, Integer>> RECIPES_USED_CODEC =
-            Codec.unboundedMap(Recipe.KEY_CODEC, Codec.INT);
-
-    private record Candidate(int[] slots, RecipeHolder<?> recipe, ItemStack result, int time,
-                             boolean alloy) {}
-
-    private record Op(int[] inputSlots, RecipeHolder<?> recipe, ItemStack result, int outputSlot,
-                      int time, boolean alloy) {}
-
+    private static final Codec<Map<ResourceKey<Recipe<?>>, Integer>> RECIPES_USED_CODEC = Codec.unboundedMap(Recipe.KEY_CODEC, Codec.INT);
+    private record Candidate(int[] slots, RecipeHolder<?> recipe, ItemStack result, int time, boolean alloy) {}
+    private record Op(int[] inputSlots, RecipeHolder<?> recipe, ItemStack result, int outputSlot, int time,
+                      boolean alloy) {}
     private NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
     private int toggleMode; // 0 = automático | 1 = cocción | 2 = aleación
     private final int[] litTime = new int[2];
     private final int[] litTotal = new int[2];
     private final boolean[] coalTimer = new boolean[2];
+    private final int[] timerGrade = {-1, -1};
     private int lastUsedTimer = 1;
     private int cookingProgress;
     private int cookingTotalTime;
     private float speedMultiplier = 1.0F;
     private @Nullable Integer lastSignature;
-
+    private boolean cacheUnlocked;
     @SuppressWarnings("unchecked")
-    private final Reference2IntOpenHashMap<ResourceKey<Recipe<?>>>[]
-            recipesUsed = new Reference2IntOpenHashMap[OUTPUT_SLOTS.length];
-
+    private final Reference2IntOpenHashMap<ResourceKey<Recipe<?>>>[] recipesUsed = new Reference2IntOpenHashMap[OUTPUT_SLOTS.length];
     @SuppressWarnings({"unchecked"})
     private final RecipeHolder<? extends AbstractCookingRecipe>[] cachedRecipes = new RecipeHolder[INPUT_SLOTS.length];
-
     private final ContainerData dataAccess = new ContainerData() {
         @Override
         public int get(int dataId) {
@@ -128,12 +119,13 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
                 }
                 case DATA_LIT_TIME_B -> litTime[1] = value;
                 case DATA_LIT_DURATION_B -> litTotal[1] = value;
-                default -> {}
+                default -> {
+                }
             }
         }
 
         @Override
-        public int getCount() { return DATA_COUNT; }
+        public int getCount() {return DATA_COUNT;}
     };
 
     public ForgeBlockEntity(BlockPos pos, BlockState state) {
@@ -141,21 +133,44 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         for (int i = 0; i < recipesUsed.length; i++) recipesUsed[i] = new Reference2IntOpenHashMap<>();
     }
 
-    public static boolean isFuelA(ItemStack stack) { return stack.has(DataComponents.COOKING_FUEL); }
+    public static boolean isFuelA(ItemStack stack) {return stack.has(DataComponents.COOKING_FUEL);}
 
-    public static boolean isFuelB(ItemStack stack) { return stack.is(ModTags.ALLOY_FUELS); }
+    public static boolean isFuelB(ItemStack stack) {return stack.is(ModTags.ALLOY_FUELS);}
 
     private int syncedLit(int timer) {
-        return litTotal[timer] > Short.MAX_VALUE
-                ? Mth.floor(((double) litTime[timer] / litTotal[timer]) * Short.MAX_VALUE)
-                : litTime[timer];
+        return litTotal[timer] > Short.MAX_VALUE ? Mth.floor(((double) litTime[timer] / litTotal[timer]) * Short.MAX_VALUE) : litTime[timer];
     }
 
     private boolean fuelValid(int timer) {
         return (coalTimer[timer] && litTime[timer] > 0) || isFuelB(items.get(FUEL_SLOTS[timer]));
     }
 
-    public boolean isUnlocked() { return fuelValid(0) && fuelValid(1); }
+    private static int coalGrade(ItemStack stack) {
+        if (stack.is(ModTags.PURE_COAL)) return 1;
+        if (stack.is(Items.COAL)) return 0;
+        return -1;
+    }
+
+    private boolean canIgnite(int timer, boolean requireCoal) {
+        ItemStack fuel = items.get(FUEL_SLOTS[timer]);
+        return isFuelB(fuel) && (!requireCoal || coalGrade(fuel) >= 0);
+    }
+
+    private boolean bothAvailable() {
+        for (int t = 0; t < 2; t++) if (litTime[t] <= 0 && !canIgnite(t, true)) return false;
+        return true;
+    }
+
+    private int pureCoals() {
+        int count = 0;
+        for (int t = 0; t < 2; t++) {
+            if (litTime[t] <= 0 || timerGrade[t] < 0) return -1;
+            count += timerGrade[t];
+        }
+        return count;
+    }
+
+    public boolean isUnlocked() {return fuelValid(0) && fuelValid(1);}
 
     public void serverTick(ServerLevel level, BlockPos pos, BlockState state) {
         boolean changed = false;
@@ -166,35 +181,33 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         List<Op> ops = buildOps(level, unlocked);
         boolean runnable = ops != null && !ops.isEmpty();
 
-        int signature = runnable ? Objects.hash(unlocked, ops.stream()
-                .map(o -> Arrays.toString(o.inputSlots()) + ":" + o.recipe().id()).toList())
-                : 0;
+        int signature = runnable ? Objects.hash(unlocked, ops.stream().map(o -> Arrays.toString(o.inputSlots()) + ":" + o.recipe().id()).toList()) : 0;
         if (lastSignature != null && lastSignature != signature) cookingProgress = 0;
         lastSignature = signature;
 
         if (runnable) {
-            boolean needsBoth = ops.stream().anyMatch(Op::alloy);
+            boolean hasScrap = ops.stream().anyMatch(o -> o.recipe().value() instanceof ScrapSmeltingRecipe);
+            boolean needsBoth = hasScrap || ops.stream().anyMatch(Op::alloy);
             cookingTotalTime = batchTime(ops, unlocked);
 
             if (needsBoth) {
-                for (int t = 0; t < 2; t++)
-                    if (litTime[t] <= 0 && isFuelB(items.get(FUEL_SLOTS[t])) && ignite(level, pos, t, ops, true))
-                        changed = true;
+                if (!hasScrap || bothAvailable()) for (int t = 0; t < 2; t++)
+                    if (litTime[t] <= 0 && canIgnite(t, hasScrap) && ignite(level, pos, t, ops, true)) changed = true;
             } else if (litTime[0] <= 0 && litTime[1] <= 0) {
                 int timer = pickTimer(unlocked);
                 if (timer >= 0 && ignite(level, pos, timer, ops, unlocked)) changed = true;
             }
 
-            boolean active = needsBoth
-                    ? litTime[0] > 0 && litTime[1] > 0
-                    : litTime[0] > 0 || litTime[1] > 0;
+            boolean lit = needsBoth ? litTime[0] > 0 && litTime[1] > 0 : litTime[0] > 0 || litTime[1] > 0;
+            boolean active = lit && (!hasScrap || pureCoals() >= 0);
 
             if (active) {
                 cookingProgress++;
                 if (cookingProgress >= cookingTotalTime) {
-                    cookingProgress = 0;
-                    apply(ops);
-                    changed = true;
+                    if (apply(level, ops, unlocked)) {
+                        cookingProgress = 0;
+                        changed = true;
+                    } else cookingProgress = cookingTotalTime;
                 }
             } else if (cookingProgress > 0)
                 cookingProgress = Math.clamp(cookingProgress - 2, 0, Math.max(0, cookingTotalTime));
@@ -230,7 +243,7 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         for (int slot : remaining) {
             ItemStack input = items.get(slot);
             if (unlocked && toggleMode == TOGGLE_ALLOY_ONLY && !isPureRaw(input)) continue;
-            RecipeHolder<? extends AbstractCookingRecipe> recipe = findRecipe(level, inputIndex(slot), input);
+            RecipeHolder<? extends AbstractCookingRecipe> recipe = findRecipe(level, inputIndex(slot), input, unlocked);
             if (recipe == null) continue;
             ItemStack result = recipe.value().assemble(new SingleRecipeInput(input));
             if (result.isEmpty()) continue;
@@ -244,11 +257,14 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
 
         List<Op> ops = new ArrayList<>();
         for (Candidate c : candidates) {
+            if (c.recipe().value() instanceof ScrapSmeltingRecipe scrap) {
+                ItemStack[] alternative = Arrays.stream(simulated).map(ItemStack::copy).toArray(ItemStack[]::new);
+                if (allocate(alternative, scrap.pureResultStack()) < 0) return null;
+            }
             int outSlot = allocate(simulated, c.result());
             if (outSlot < 0) return null;
             ops.add(new Op(c.slots(), c.recipe(), c.result(), outSlot, c.time(), c.alloy()));
         }
-
         return ops;
     }
 
@@ -271,14 +287,7 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
 
     private @Nullable Candidate tryAlloy(ServerLevel level, List<Integer> slots) {
         List<ItemStack> stacks = slots.stream().map(items::get).toList();
-        return ForgeRecipes.findAlloy(level, stacks)
-                .map(holder -> new Candidate(
-                        slots.stream().mapToInt(Integer::intValue).toArray(),
-                        holder,
-                        holder.value().assemble(new AlloyInput(stacks)),
-                        holder.value().cookingTime(),
-                        true))
-                .orElse(null);
+        return ForgeRecipes.findAlloy(level, stacks).map(holder -> new Candidate(slots.stream().mapToInt(Integer::intValue).toArray(), holder, holder.value().assemble(new AlloyInput(stacks)), holder.value().cookingTime(), true)).orElse(null);
     }
 
     private static int inputIndex(int slot) {
@@ -287,9 +296,7 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
     }
 
     private static boolean isPureRaw(ItemStack stack) {
-        return stack.is(ModTags.PURE_RAW_IRON)
-                || stack.is(ModTags.PURE_RAW_COPPER)
-                || stack.is(ModTags.PURE_RAW_GOLD);
+        return stack.is(ModTags.PURE_RAW_IRON) || stack.is(ModTags.PURE_RAW_COPPER) || stack.is(ModTags.PURE_RAW_GOLD);
     }
 
     // 0 -> 1; 3 -> 6; 4 -> 7; orElse("El primero que encuentre") <- chiste de programador loco
@@ -297,8 +304,7 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         int limit = Math.min(getMaxStackSize(), result.getMaxStackSize());
         for (int i = 0; i < simulated.length; i++) {
             ItemStack s = simulated[i];
-            if (!s.isEmpty() && ItemStack.isSameItemSameComponents(s, result)
-                    && s.getCount() + result.getCount() <= limit) {
+            if (!s.isEmpty() && ItemStack.isSameItemSameComponents(s, result) && s.getCount() + result.getCount() <= limit) {
                 s.grow(result.getCount());
                 return OUTPUT_SLOTS[i];
             }
@@ -313,21 +319,43 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         return -1;
     }
 
-    private void apply(List<Op> ops) {
-        for (Op op : ops) {
-            ItemStack out = items.get(op.outputSlot());
-            if (out.isEmpty()) items.set(op.outputSlot(), op.result().copy());
-            else out.grow(op.result().getCount());
-            for (int slot : op.inputSlots()) items.get(slot).shrink(1);
-            addRecipeUsed(op.outputSlot(), op.recipe());
+    private boolean apply(ServerLevel level, List<Op> ops, boolean unlocked) {
+        int count = unlocked ? INPUT_SLOTS.length : 1;
+        ItemStack[] simulated = new ItemStack[count];
+        for (int i = 0; i < count; i++) simulated[i] = items.get(OUTPUT_SLOTS[i]).copy();
+
+        int pureCoals = pureCoals();
+        ItemStack[] results = new ItemStack[ops.size()];
+        int[] slots = new int[ops.size()];
+        for (int k = 0; k < ops.size(); k++) {
+            Op op = ops.get(k);
+            results[k] = op.recipe().value() instanceof ScrapSmeltingRecipe scrap
+                    ? scrap.roll(level.getRandom(), pureCoals)
+                    : op.result();
+            slots[k] = allocate(simulated, results[k]);
+            if (slots[k] < 0) return false;
         }
+
+        for (int k = 0; k < ops.size(); k++) {
+            Op op = ops.get(k);
+            ItemStack out = items.get(slots[k]);
+            if (out.isEmpty()) items.set(slots[k], results[k].copy());
+            else out.grow(results[k].getCount());
+            for (int slot : op.inputSlots()) items.get(slot).shrink(1);
+            addRecipeUsed(slots[k], op.recipe());
+        }
+        return true;
     }
 
-    private @Nullable RecipeHolder<? extends AbstractCookingRecipe> findRecipe(ServerLevel level, int index, ItemStack input) {
+    private @Nullable RecipeHolder<? extends AbstractCookingRecipe> findRecipe(ServerLevel level, int index, ItemStack input, boolean unlocked) {
+        if (unlocked != cacheUnlocked) {
+            Arrays.fill(cachedRecipes, null);
+            cacheUnlocked = unlocked;
+        }
         SingleRecipeInput recipeInput = new SingleRecipeInput(input);
         RecipeHolder<? extends AbstractCookingRecipe> cached = cachedRecipes[index];
         if (cached != null && cached.value().matches(recipeInput, level)) return cached;
-        cachedRecipes[index] = ForgeRecipes.find(level, recipeInput).orElse(null);
+        cachedRecipes[index] = ForgeRecipes.find(level, recipeInput, unlocked).orElse(null);
         return cachedRecipes[index];
     }
 
@@ -356,15 +384,19 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
     }
 
     // Bloqueada: primero la casilla 1, luego la 5.
-    // Desbloqueada: la opuesta a la última usada, solo con carbón para la 5.
+    // Desbloqueada: la opuesta a la última usada, solo con carbón para la 5 (combustible secundario).
+    // Con escombros en el lote solo valen carbón normal o puro.
     private int pickTimer(boolean unlocked) {
         if (!unlocked) {
-            for (int t = 0; t < 2; t++) if (isFuelA(items.get(FUEL_SLOTS[t]))) return t;
+            for (int t = 0; t < 2; t++) {
+                ItemStack fuel = items.get(FUEL_SLOTS[t]);
+                if (isFuelA(fuel)) return t;
+            }
             return -1;
         }
         int preferred = 1 - lastUsedTimer;
-        if (isFuelB(items.get(FUEL_SLOTS[preferred]))) return preferred;
-        if (isFuelB(items.get(FUEL_SLOTS[lastUsedTimer]))) return lastUsedTimer;
+        if (canIgnite(preferred, false)) return preferred;
+        if (canIgnite(lastUsedTimer, false)) return lastUsedTimer;
         return -1;
     }
 
@@ -380,6 +412,7 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         litTime[timer] = burnTime;
         litTotal[timer] = burnTime;
         coalTimer[timer] = isFuelB(fuel);
+        timerGrade[timer] = coalGrade(fuel);
         speedMultiplier = speed;
         lastUsedTimer = timer;
         cookingTotalTime = batchTime(ops, unlocked);
@@ -389,7 +422,7 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         return true;
     }
 
-    // La Fragua siempre se resuelve como horno rápido: el contexto simula un Alto Horno.
+    // La Fragua siempre se resuelve como horno rápido. El contexto simula un Alto Horno.
     private LootContext fastCookingContext(ServerLevel level, ItemStack fuel) {
         return new LootContext.Builder(
                 new LootParams.Builder(level)
@@ -511,6 +544,8 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         this.litTotal[1] = input.getIntOr("lit_total_b", 0);
         this.coalTimer[0] = input.getBooleanOr("coal_timer_a", false);
         this.coalTimer[1] = input.getBooleanOr("coal_timer_b", false);
+        this.timerGrade[0] = input.getIntOr("coal_grade_a", -1);
+        this.timerGrade[1] = input.getIntOr("coal_grade_b", -1);
         this.lastUsedTimer = Math.clamp(input.getIntOr("last_used_timer", 1), 0, 1);
         this.speedMultiplier = input.getFloatOr("speed_multiplier", 1.0F);
         this.lastSignature = null;
@@ -533,6 +568,8 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         output.putInt("lit_total_b", this.litTotal[1]);
         output.putBoolean("coal_timer_a", this.coalTimer[0]);
         output.putBoolean("coal_timer_b", this.coalTimer[1]);
+        output.putInt("coal_grade_a", this.timerGrade[0]);
+        output.putInt("coal_grade_b", this.timerGrade[1]);
         output.putInt("last_used_timer", this.lastUsedTimer);
         output.putFloat("speed_multiplier", this.speedMultiplier);
         for (int i = 0; i < recipesUsed.length; i++)
@@ -553,7 +590,7 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
     private boolean unlockedInputOk(ItemStack stack) {
         if (toggleMode == TOGGLE_ALLOY_ONLY) return stack.is(ModTags.FORGE_ALLOY_INPUTS);
         return !(level instanceof ServerLevel serverLevel)
-                || ForgeRecipes.find(serverLevel, new SingleRecipeInput(stack)).isPresent();
+                || ForgeRecipes.find(serverLevel, new SingleRecipeInput(stack), true).isPresent();
     }
 
     // Las tolvas las trabajaré después :P
