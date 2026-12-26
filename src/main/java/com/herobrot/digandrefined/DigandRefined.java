@@ -30,6 +30,7 @@ public class DigandRefined {
         modEventBus.addListener(DataGenerators::gatherClientData);
         modEventBus.addListener(DataGenerators::gatherServerData);
         modEventBus.addListener(DataGenerators::gatherRegistries);
+        modEventBus.addListener(ModCapabilities::register);
     }
 
     public static Identifier from(String path) {

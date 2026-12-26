@@ -19,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
@@ -69,6 +70,9 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
     private static final int[] FUEL_SLOTS = {1, 5};
     private static final int[] INPUT_SLOTS = {0, 3, 4};
     private static final int[] OUTPUT_SLOTS = {2, 6, 7};
+    private static final int[] SLOTS_UP_LOCKED = {0};
+    private static final int[] SLOTS_SIDES = {1, 5};
+    private static final int[] SLOTS_DOWN = {2, 6, 7, 1};
     private static final Component DEFAULT_NAME = Component.translatable("container.digandrefined.forge");
     private static final Codec<Map<ResourceKey<Recipe<?>>, Integer>> RECIPES_USED_CODEC = Codec.unboundedMap(Recipe.KEY_CODEC, Codec.INT);
     private record Candidate(int[] slots, RecipeHolder<?> recipe, ItemStack result, int time, boolean alloy) {}
@@ -579,31 +583,48 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
     @Override
     public boolean canPlaceItem(int slot, @NotNull ItemStack stack) {
         return switch (slot) {
-            case 0 -> !isUnlocked() || unlockedInputOk(stack);
+            case 0 -> inputOk(stack, isUnlocked());
             case 1 -> isFuelA(stack);
-            case 3, 4 -> isUnlocked() && unlockedInputOk(stack);
+            case 3, 4 -> isUnlocked() && inputOk(stack, true);
             case 5 -> isFuelB(stack);
             default -> false;
         };
     }
 
-    private boolean unlockedInputOk(ItemStack stack) {
-        if (toggleMode == TOGGLE_ALLOY_ONLY) return stack.is(ModTags.FORGE_ALLOY_INPUTS);
+    private boolean inputOk(ItemStack stack, boolean unlocked) {
+        if (unlocked && toggleMode == TOGGLE_ALLOY_ONLY) return stack.is(ModTags.FORGE_ALLOY_INPUTS);
         return !(level instanceof ServerLevel serverLevel)
-                || ForgeRecipes.find(serverLevel, new SingleRecipeInput(stack), true).isPresent();
+                || ForgeRecipes.find(serverLevel, new SingleRecipeInput(stack), unlocked).isPresent();
     }
 
-    // Las tolvas las trabajaré después :P
     @Override
-    public int @NotNull [] getSlotsForFace(@NotNull Direction direction) { return new int[0]; }
+    public int @NotNull [] getSlotsForFace(@NotNull Direction direction) {
+        return switch (direction) {
+            case UP -> isUnlocked() ? inputsByCount() : SLOTS_UP_LOCKED;
+            case DOWN -> SLOTS_DOWN;
+            default -> SLOTS_SIDES;
+        };
+    }
+
+    private int[] inputsByCount() {
+        return Arrays.stream(INPUT_SLOTS).boxed()
+                .sorted(Comparator.comparingInt(slot -> items.get(slot).getCount()))
+                .mapToInt(Integer::intValue)
+                .toArray();
+    }
 
     @Override
     public boolean canPlaceItemThroughFace(int slot, @NotNull ItemStack stack, @Nullable Direction direction) {
-        return false;
+        return direction != Direction.DOWN && canPlaceItem(slot, stack);
     }
 
     @Override
     public boolean canTakeItemThroughFace(int slot, @NotNull ItemStack stack, @NotNull Direction direction) {
-        return false;
+        if (direction != Direction.DOWN) return false;
+        return switch (slot) {
+            case 2, 6, 7 -> true;
+            case 1 -> stack.is(ItemTags.FURNACE_FUEL_BOTTOM_TAKEABLE);
+            default -> false;
+        };
     }
 }
